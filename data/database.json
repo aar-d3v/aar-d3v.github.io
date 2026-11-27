@@ -1,0 +1,141 @@
+{
+  "system": {
+    "status": "ONLINE",
+    "callsign": "AAR // SPATIAL ENGINEERING",
+    "operator": "AḤAMED AL RASHĀDHĪ",
+    "coordinates": "53.4084° N, 2.9916° W",
+    "location": "LIVERPOOL, UK",
+    "comms": "hello@ahamedalrashadhi.dev",
+    "github": "aar-d3v",
+    "frameworks": "GAME DEV / REACT / WEB ARCHITECTURE"
+  },
+  "projects": [
+    {
+      "id": "clatterbridge_vp",
+      "databank_id": "DATABANK.01",
+      "title": "CLATTERBRIDGE VP",
+      "category": "GAME DEV",
+      "category_filter": "gamedev",
+      "role": "LEAD GAME DEVELOPER",
+      "team_size": "6-Member Production Team",
+      "engine": "GAME DEV // 1:1 SCALE",
+      "tools": ["Game Dev", "Unreal Engine", "Autodesk Maya", "PBR ORM Textures", "nDisplay"],
+      "media": "assets/clatterbridge-vp.png",
+      "media_alt": "1:1 Clinical scale Virtual Production model of Clatterbridge Cancer Centre",
+      "summary": "1:1 clinical-scale Virtual Production recreation of the Clatterbridge Cancer Centre Brachytherapy department (Corridor, Control Room, and Treatment Room). Engineered spatial scaling for clinical equipment including a calibrated mobile lead radiation safe (85cm rim / 110cm total height), treatment arm mechanics, custom PBR shaders, and multi-artist FBX asset integration.",
+      "technical_breakdown": {
+        "spatial_calibration": "1:1 metric ratio matched to hospital architectural schematics for in-camera visual effects (ICVFX).",
+        "equipment_scaling": "Calibrated mobile lead radiation safe strictly to 85cm rim / 110cm total height for physical stage parity.",
+        "materials": "Authored custom packed PBR ORM (Occlusion, Roughness, Metallic) texture master hierarchies in Maya and Unreal Engine.",
+        "performance": "Engineered multi-artist FBX asset streaming, LODs, and Nanite geometry for 60fps locked LED volume capture."
+      },
+      "tags": ["GAME DEV", "MAYA", "VIRTUAL PRODUCTION", "PBR ORM", "1:1 SCALE", "LOOKDEV"]
+    },
+    {
+      "id": "last_signal",
+      "databank_id": "DATABANK.02",
+      "title": "LAST SIGNAL",
+      "category": "GAME DEV",
+      "category_filter": "gamedev",
+      "role": "SOLO GAME DEVELOPER",
+      "team_size": "Final Major Project",
+      "engine": "GAME DEV // ATMOSPHERIC",
+      "tools": ["Game Dev", "Unreal Engine", "Blueprints", "Lumen", "Volumetric Lighting"],
+      "media": "assets/last-signal.png",
+      "media_alt": "Post-apocalyptic 3D walking simulator environmental telemetry bunker",
+      "summary": "Post-apocalyptic 3D walking simulator focused on environmental storytelling, abandoned architectural layouts, atmospheric lighting pipelines, and a custom player scanner mechanic to drive narrative pacing.",
+      "technical_breakdown": {
+        "narrative_architecture": "Brutalist decommissioned bunker structural layouts with subtle environmental navigation cues.",
+        "interactive_mechanic": "Custom player frequency scanner mechanic built in Unreal Blueprints to decrypt audio logs and reveal spatial pathing.",
+        "lighting_pipeline": "Lumen dynamic global illumination with volumetric fog and calibrated contrast ratios for psychological tension.",
+        "asset_pipeline": "Modular architectural kit authored in Autodesk Maya and assembled directly in engine."
+      },
+      "tags": ["GAME DEV", "LIGHTING / LOOKDEV", "BLUEPRINTS", "ENVIRONMENT ART", "ATMOSPHERIC"]
+    },
+    {
+      "id": "sinhra",
+      "databank_id": "DATABANK.03",
+      "title": "SINHRA",
+      "category": "WEB DEV",
+      "category_filter": "web",
+      "role": "FULL-STACK DEVELOPER & ARCHITECT",
+      "team_size": "Lead Architect",
+      "engine": "REACT / NODE",
+      "tools": ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Custom Commerce Engine"],
+      "live_url": "https://sinhra.com",
+      "media": "assets/sinhra-web.png",
+      "media_alt": "Sinhra luxury brutalist streetwear e-commerce platform interface",
+      "summary": "Avant-garde luxury streetwear e-commerce platform (sinhra.com) fusing brutalist high-fashion editorial aesthetics with high-converting storefront architecture, custom payment routing, and strict sub-250ms UI motion physics.",
+      "technical_breakdown": {
+        "storefront_architecture": "Custom headless React storefront engineered for ultra-fast render cycles and zero cumulative layout shift.",
+        "payment_integration": "Tokenized checkout and custom payment routing with end-to-end webhook validation.",
+        "motion_physics": "Sub-250ms cubic-bezier transition curves for modal lookbooks, size selectors, and cart drawers.",
+        "performance": "98+ Google Lighthouse performance scoring with hardware-accelerated transforms and asset lazy-loading."
+      },
+      "tags": ["WEB DEV", "REACT", "FULL-STACK", "ECOMMERCE", "DOM OPTIMIZATION", "API ROUTING"]
+    },
+    {
+      "id": "ahanzo_digital",
+      "databank_id": "DATABANK.04",
+      "title": "AHANZO DIGITAL",
+      "category": "WEB DEV",
+      "category_filter": "web",
+      "role": "FULL-STACK WEB & SOFTWARE DEVELOPER",
+      "team_size": "Commercial Engineering",
+      "engine": "JS / REACT",
+      "tools": ["JavaScript", "React", "Node.js", "DOM Optimization", "Commercial Web Systems"],
+      "live_url": "https://ahanzo.com",
+      "media": "assets/ahanzo-digital.png",
+      "media_alt": "Ahanzo Digital commercial web systems architecture",
+      "summary": "Commercial web application engineering, responsive UI systems, and cross-platform performance standardization for client deployments in Liverpool, UK.",
+      "technical_breakdown": {
+        "commercial_systems": "Bespoke web application architectures tailored for high reliability, cross-browser parity, and responsive UI scaling.",
+        "frontend_optimization": "Rigorous DOM optimization and bundle-size reduction ensuring rapid initial payload delivery.",
+        "scalability": "Componentized design systems enabling rapid iteration and seamless maintenance across client production tiers."
+      },
+      "tags": ["WEB DEV", "COMMERCIAL SYSTEMS", "REACT", "DOM OPTIMIZATION", "RESPONSIVE UI"]
+    }
+  ],
+  "timeline": [
+    {
+      "status": "STATUS // CURRENT",
+      "title": "Full-Stack Developer — SINHRA",
+      "link": "sinhra.com",
+      "description": "Architecting avant-garde luxury streetwear e-commerce infrastructure, bespoke checkout routing, high-performance editorial lookbooks, and hardware-accelerated motion systems."
+    },
+    {
+      "status": "STATUS // CURRENT",
+      "title": "Full-Stack Web & Software Developer — Ahanzo Digital",
+      "link": "Liverpool, UK",
+      "description": "Engineering commercial web systems, client-facing digital architectures, responsive design systems, and frontend performance standardizations."
+    },
+    {
+      "status": "STATUS // ACADEMIC",
+      "title": "Pearson BTEC Level 3 Extended Diploma in Game Development",
+      "link": "City of Liverpool College",
+      "description": "Specialized in Game Development, 3D Asset Creation, Virtual Production pipelines, PBR material creation, and real-time lighting."
+    }
+  ],
+  "capabilities": {
+    "game_dev": [
+      "GAME DEV ARCHITECTURE",
+      "VIRTUAL PRODUCTION (ICVFX)",
+      "AUTODESK MAYA & 3D MODELLING",
+      "PBR ORM TEXTURING",
+      "BLUEPRINTS & LOGIC",
+      "LUMEN & VOLUMETRIC LIGHTING",
+      "SPATIAL SCALING & CALIBRATION",
+      "REAL-TIME OPTIMIZATION"
+    ],
+    "web_software": [
+      "HTML5 / CSS3 / ES6+",
+      "REACT & NEXT.JS",
+      "NODE.JS ARCHITECTURE",
+      "DOM & LIGHTHOUSE OPTIMIZATION",
+      "GSAP 3 MOTION PHYSICS",
+      "WEBGL & CANVAS 2D",
+      "REST APIS & ROUTING",
+      "RESPONSIVE BRUTALIST UI"
+    ]
+  }
+}

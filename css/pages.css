@@ -1,0 +1,514 @@
+/* ===================================================================
+   PAGES.CSS // PROJECTS ARCHIVE & ABOUT ARCHITECTURE TERMINAL
+   Responsive across Mobile (320px), Desktop, Ultrawide, & 4K TV
+   =================================================================== */
+
+/* Master Page Container */
+.page-container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    padding: calc(var(--nav-height) + 2.5rem) clamp(1rem, 4vw, 4.5rem) calc(var(--dock-height) + 3.5rem);
+    max-width: min(94vw, 2200px);
+    margin: 0 auto;
+}
+
+.page-container.tunnel-mode-header {
+    min-height: auto;
+    padding-bottom: 1rem;
+    pointer-events: none;
+}
+
+.page-container.tunnel-mode-header .view-mode-bar {
+    pointer-events: auto;
+}
+
+.eyebrow {
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.eyebrow::before {
+    content: '//';
+    color: var(--text-muted);
+}
+
+.section-header {
+    font-family: var(--display-font);
+    font-size: clamp(1.85rem, 5vw, 4.5rem);
+    line-height: 1.02;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--ui-border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    word-break: break-word;
+}
+
+/* -------------------------------------------------------------
+   Interactive Filter Bar (projects.html)
+   ------------------------------------------------------------- */
+.filter-bar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--ui-border);
+    color: var(--text-muted);
+    font-family: var(--telemetry-font);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all var(--timing-fast) var(--ease-precision);
+    border-radius: 1px;
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+.filter-btn.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(255, 51, 102, 0.1);
+    box-shadow: 0 0 12px var(--accent-glow);
+    font-weight: 700;
+}
+
+/* -------------------------------------------------------------
+   Discipline Divisions (Game Dev vs Web Dev)
+   ------------------------------------------------------------- */
+.division-block {
+    margin-bottom: 4.5rem;
+    transition: opacity var(--timing-snap) var(--ease-precision);
+}
+
+.division-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--ui-border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.division-eyebrow {
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.division-eyebrow.cyan {
+    color: var(--accent-secondary);
+}
+
+.division-title {
+    font-family: var(--display-font);
+    font-size: clamp(1.35rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    line-height: 1.08;
+}
+
+.division-subtitle {
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 1.8px;
+    margin-top: 0.45rem;
+}
+
+.division-badge {
+    font-family: var(--telemetry-font);
+    font-size: 0.7rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    background: rgba(255, 51, 102, 0.08);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.division-badge.cyan {
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    background: rgba(0, 212, 255, 0.08);
+}
+
+/* -------------------------------------------------------------
+   Projects Databank Grid (projects.html)
+   ------------------------------------------------------------- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.project-node {
+    background: var(--bg-panel);
+    border: 1px solid var(--ui-border);
+    padding: clamp(1.2rem, 2.2vw, 1.85rem);
+    backdrop-filter: blur(10px);
+    transition: transform var(--timing-fast) var(--ease-precision),
+        border-color var(--timing-fast) var(--ease-precision),
+        box-shadow var(--timing-fast) var(--ease-precision);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+}
+
+.project-node:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.node-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-family: var(--telemetry-font);
+    margin-bottom: 1.15rem;
+}
+
+.node-databank-id {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.node-category {
+    font-size: 0.7rem;
+    color: var(--accent-secondary);
+    letter-spacing: 1.5px;
+}
+
+/* 16:9 Technical Media Container with Guaranteed Fallback */
+.node-media-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #08080a;
+    border: 1px solid var(--ui-border);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.35rem;
+}
+
+.node-media-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.live-thumb-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 810px;
+    border: none;
+    transform-origin: top left;
+    transform: scale(var(--thumb-scale, 0.28));
+    pointer-events: none;
+    z-index: 2;
+    background: transparent;
+}
+
+.node-media-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg,
+            #0b0b0e,
+            #0b0b0e 10px,
+            #070709 10px,
+            #070709 20px);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.node-media-fallback .reticle {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+.node-specs {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--ui-border);
+    border-bottom: 1px solid var(--ui-border);
+    padding: 0.6rem 0;
+    margin-bottom: 1.15rem;
+}
+
+.node-specs span.val {
+    color: var(--text-primary);
+}
+
+.project-title {
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.65rem;
+    color: var(--text-primary);
+}
+
+.project-summary {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #c4c4cc;
+    margin-bottom: 1.35rem;
+    flex-grow: 1;
+}
+
+.skill-matrix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+}
+
+.skill-tag {
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.6rem;
+    background: #08080a;
+    border: 1px solid var(--ui-border);
+    color: var(--accent);
+}
+
+.data-status {
+    font-family: var(--telemetry-font);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-top: 2.5rem;
+    text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------
+   About Architecture Terminal Layout (about.html)
+   ------------------------------------------------------------- */
+.terminal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+}
+
+.sys-log {
+    border-left: 2px solid var(--accent);
+    padding-left: clamp(1rem, 2vw, 1.75rem);
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.sys-log::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+}
+
+.log-date {
+    font-family: var(--telemetry-font);
+    color: var(--accent-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+}
+
+.log-title {
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.log-desc {
+    color: #c4c4cc;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+}
+
+.log-link {
+    font-family: var(--telemetry-font);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.log-link:hover {
+    text-decoration: underline;
+}
+
+.matrix-group {
+    margin-bottom: 2rem;
+}
+
+.matrix-group-title {
+    font-family: var(--telemetry-font);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.cv-download-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--ui-border);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: 2rem;
+    border-left: 3px solid var(--accent);
+}
+
+/* -------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .terminal-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .page-container {
+        padding-bottom: 8.5rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .filter-bar {
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+        font-size: 0.68rem;
+        padding: 0.5rem 0.85rem;
+        letter-spacing: 1.2px;
+    }
+
+    .division-subtitle {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+}
+
+@media (min-width: 2200px) {
+    .project-grid {
+        grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    }
+}
+
+/* -------------------------------------------------------------
+   Print / Save-as-PDF Stylesheet (Clean ATS-Friendly CV)
+   ------------------------------------------------------------- */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        overflow: visible !important;
+    }
+
+    nav.master-hud,
+    .hud-corner,
+    .grid-overlay,
+    .scanline-overlay,
+    #webgl-surface,
+    .hud-toast,
+    .cv-download-card,
+    .btn-brutalist,
+    .audio-toggle-btn {
+        display: none !important;
+    }
+
+    .page-container {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .section-header,
+    .log-title,
+    .eyebrow,
+    .log-date,
+    .matrix-group-title {
+        color: #111111 !important;
+        border-color: #cccccc !important;
+    }
+
+    .log-desc,
+    .log-link {
+        color: #333333 !important;
+    }
+
+    .sys-log {
+        border-left: 2px solid #222222 !important;
+        break-inside: avoid;
+    }
+
+    .skill-tag {
+        background: #f4f4f6 !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+    }
+
+    .terminal-grid {
+        grid-template-columns: 1fr 1.2fr !important;
+        gap: 2rem !important;
+    }
+}

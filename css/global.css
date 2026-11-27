@@ -1,0 +1,492 @@
+/* ===================================================================
+   AḤAMED AL RASHĀDHĪ // NASA-LEVEL SPATIAL BRUTALISM
+   Core Design System, Global HUD, & Multi-Scale Breakpoints (320px -> 4K TV)
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@700&display=swap');
+
+:root {
+    /* Precise Telemetry Palette */
+    --bg-deep: #050505;
+    --bg-panel: rgba(10, 10, 12, 0.85);
+    --bg-panel-solid: #0d0d10;
+    --text-primary: #F0F0F0;
+    --text-secondary: #B8B8C2;
+    --text-muted: #787882;
+    --accent: #FF3366;
+    --accent-glow: rgba(255, 51, 102, 0.28);
+    --accent-secondary: #00D4FF;
+    --accent-secondary-glow: rgba(0, 212, 255, 0.22);
+    --ui-border: rgba(255, 255, 255, 0.12);
+    --ui-border-active: rgba(255, 51, 102, 0.6);
+
+    /* Strict Font Hierarchy */
+    --display-font: 'Syncopate', sans-serif;
+    --telemetry-font: 'JetBrains Mono', monospace;
+    --body-font: 'Inter', system-ui, sans-serif;
+
+    /* Physics & Animation Curves */
+    --timing-fast: 180ms;
+    --timing-snap: 250ms;
+    --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
+    --nav-height: 68px;
+    --dock-height: 54px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.65;
+    position: relative;
+}
+
+/* -------------------------------------------------------------
+   Interactive Canvas & Fixed Architectural Telemetry Grid
+   ------------------------------------------------------------- */
+#webgl-surface {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.grid-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image:
+        linear-gradient(var(--ui-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ui-border) 1px, transparent 1px);
+    background-size: clamp(40px, 3.2vw, 90px) clamp(40px, 3.2vw, 90px);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+.scanline-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px);
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Corner Reticles (+) Positioned Safely Outside Nav & Dock */
+.hud-corner {
+    position: fixed;
+    z-index: 90;
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    color: var(--accent);
+    pointer-events: none;
+    opacity: 0.65;
+    letter-spacing: 2px;
+}
+
+.hud-corner.tl {
+    top: calc(var(--nav-height) + 10px);
+    left: 18px;
+}
+
+.hud-corner.tr {
+    top: calc(var(--nav-height) + 10px);
+    right: 18px;
+}
+
+.hud-corner.bl {
+    bottom: calc(var(--dock-height) + 10px);
+    left: 18px;
+}
+
+.hud-corner.br {
+    bottom: calc(var(--dock-height) + 10px);
+    right: 18px;
+}
+
+/* -------------------------------------------------------------
+   Top HUD Navigation Bar
+   ------------------------------------------------------------- */
+nav.master-hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: var(--nav-height);
+    padding: 0.5rem clamp(1rem, 3vw, 3.5rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    z-index: 100;
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.brand-telemetry {
+    font-family: var(--telemetry-font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+    min-width: 0;
+}
+
+.brand-telemetry a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-telemetry .callsign {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.brand-telemetry .live-clock {
+    color: var(--accent-secondary);
+    font-size: 0.7rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--ui-border);
+    white-space: nowrap;
+}
+
+.audio-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--ui-border);
+    color: var(--text-muted);
+    font-family: var(--telemetry-font);
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all var(--timing-fast) var(--ease-precision);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.audio-toggle-btn:hover,
+.audio-toggle-btn.active {
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    background: var(--accent-secondary-glow);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 2.2vw, 2.4rem);
+    flex-shrink: 0;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: var(--telemetry-font);
+    font-size: 0.78rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 0.35rem 0;
+    white-space: nowrap;
+    transition: color var(--timing-fast) var(--ease-precision);
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.nav-links a.active::after,
+.nav-links a[aria-current="page"]::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+/* -------------------------------------------------------------
+   Shared Display & Brutalist Button System
+   ------------------------------------------------------------- */
+.glitch-title {
+    font-family: var(--display-font);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    cursor: default;
+    user-select: none;
+}
+
+.glitch-title.crimson {
+    color: var(--accent);
+    text-shadow: 0 0 24px var(--accent-glow);
+}
+
+.copy-trigger-wrap {
+    cursor: pointer;
+    transition: color var(--timing-fast);
+}
+
+.btn-brutalist {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.8rem 1.45rem;
+    background: rgba(10, 10, 14, 0.75);
+    color: var(--text-primary);
+    border: 1px solid var(--ui-border);
+    cursor: pointer;
+    position: relative;
+    transition: all var(--timing-snap) var(--ease-precision);
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+.btn-brutalist:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255, 51, 102, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.btn-brutalist.primary {
+    background: var(--accent);
+    color: #050505;
+    border-color: var(--accent);
+}
+
+.btn-brutalist.primary:hover {
+    background: #ff4d7a;
+    color: #000;
+    box-shadow: 0 0 24px var(--accent);
+}
+
+/* -------------------------------------------------------------
+   HUD Toast Notification
+   ------------------------------------------------------------- */
+.hud-toast {
+    position: fixed;
+    bottom: calc(var(--dock-height) + 1rem);
+    right: 1.5rem;
+    background: var(--bg-deep);
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    font-family: var(--telemetry-font);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 0.75rem 1.25rem;
+    z-index: 9999;
+    box-shadow: 0 0 20px var(--accent-glow);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transform: translateY(120px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all var(--timing-snap) var(--ease-precision);
+    max-width: calc(100vw - 2rem);
+}
+
+.hud-toast.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hud-toast-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   Responsive Breakpoints: Mobile -> Tablet -> Ultrawide -> 4K TV
+   ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .hud-corner {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    :root {
+        --nav-height: 88px;
+    }
+
+    nav.master-hud {
+        padding: 0.6rem 1rem;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 0.45rem;
+    }
+
+    .brand-telemetry {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+        gap: 0.5rem;
+    }
+
+    .brand-telemetry .live-clock {
+        padding-left: 0;
+        border-left: none;
+        font-size: 0.65rem;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 0.35rem;
+    }
+
+    .nav-links a {
+        font-size: 0.68rem;
+        letter-spacing: 1px;
+        padding: 0.2rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-telemetry .live-clock {
+        display: none;
+    }
+
+    .btn-brutalist {
+        font-size: 0.7rem;
+        padding: 0.7rem 1rem;
+        letter-spacing: 1.2px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .hud-toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        justify-content: center;
+        font-size: 0.68rem;
+    }
+}
+
+/* Large Screens: Full HD+ / Ultrawide / 4K / TV */
+@media (min-width: 1920px) {
+    html {
+        font-size: 18px;
+    }
+
+    :root {
+        --nav-height: 80px;
+        --dock-height: 64px;
+    }
+}
+
+@media (min-width: 2560px) {
+    html {
+        font-size: 21px;
+    }
+
+    :root {
+        --nav-height: 92px;
+        --dock-height: 74px;
+    }
+}
+
+@media (min-width: 3400px) {
+    html {
+        font-size: 26px;
+    }
+
+    :root {
+        --nav-height: 108px;
+        --dock-height: 88px;
+    }
+}
+
+/* -------------------------------------------------------------
+   Accessibility: Keyboard Focus Rings & Reduced Motion
+   ------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scanline-overlay {
+        display: none;
+    }
+}

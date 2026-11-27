@@ -1,0 +1,99 @@
+/* ===================================================================
+   CURSOR.CSS // NASA-PRECISION PHYSICS CROSSHAIR CURSOR
+   =================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    body {
+        cursor: default;
+    }
+
+    /* Center precision reticle dot */
+    .telemetry-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        background-color: var(--accent);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.08s ease-out, opacity 0.2s ease-out;
+        box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Trailing Crosshair Ring with Physics Lerp */
+    .telemetry-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(255, 51, 102, 0.45);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+                    height 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+                    border-color 0.22s ease,
+                    background-color 0.22s ease;
+    }
+
+    /* Precision reticle crosshair ticks */
+    .telemetry-cursor-ring::before,
+    .telemetry-cursor-ring::after {
+        content: '';
+        position: absolute;
+        background: var(--accent);
+        opacity: 0.6;
+        transition: all 0.2s ease;
+    }
+
+    /* Horizontal tick */
+    .telemetry-cursor-ring::before {
+        top: 50%;
+        left: -4px;
+        right: -4px;
+        height: 1px;
+        transform: translateY(-50%);
+    }
+
+    /* Vertical tick */
+    .telemetry-cursor-ring::after {
+        left: 50%;
+        top: -4px;
+        bottom: -4px;
+        width: 1px;
+        transform: translateX(-50%);
+    }
+
+    /* Locked / Active State on Interactive Elements */
+    .telemetry-cursor-ring.active {
+        width: 52px;
+        height: 52px;
+        border-color: var(--accent);
+        background-color: rgba(255, 51, 102, 0.08);
+        border-radius: 4px; /* Morph to HUD bracket lock */
+        box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .telemetry-cursor-ring.active::before,
+    .telemetry-cursor-ring.active::after {
+        opacity: 0.9;
+    }
+
+    .telemetry-cursor-dot.hidden,
+    .telemetry-cursor-ring.hidden {
+        opacity: 0;
+    }
+}
+
+/* Touch & Mobile UX Safety */
+@media (hover: none) or (pointer: coarse) {
+    .telemetry-cursor-dot,
+    .telemetry-cursor-ring {
+        display: none !important;
+    }
+}

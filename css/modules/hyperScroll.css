@@ -1,0 +1,665 @@
+/* ===================================================================
+   HYPER-SCROLL.CSS // 3D BRUTALIST INFINITE SCROLL TUNNEL
+   Responsive across Mobile (320px), Desktop, Ultrawide, & 4K TV
+   =================================================================== */
+
+/* 3D Viewport & World Stage */
+.hyper-viewport {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    perspective: 1000px;
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: auto;
+    transition: opacity var(--timing-snap) var(--ease-precision);
+}
+
+.hyper-viewport.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.hyper-viewport.at-hero .hyper-card,
+.hyper-viewport.at-hero .hyper-big-text {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.hyper-world {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* 3D Transform Items */
+.hyper-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    backface-visibility: hidden;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3D Spatial Cards */
+.hyper-card {
+    width: clamp(270px, 28vw, 520px);
+    min-height: clamp(340px, 46vh, 560px);
+    background: rgba(10, 10, 14, 0.9);
+    border: 1px solid var(--ui-border);
+    position: relative;
+    padding: clamp(1.1rem, 2vw, 2.2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 30px 70px rgba(0, 0, 0, 0.85);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    user-select: none;
+}
+
+.hyper-card:hover {
+    border-color: var(--accent);
+    background: rgba(16, 16, 22, 0.96);
+    box-shadow: 0 0 40px var(--accent-glow);
+    z-index: 50;
+}
+
+/* Brutalist Corner Brackets on Cards */
+.hyper-card::before,
+.hyper-card::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid transparent;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.hyper-card::before {
+    top: -1px;
+    left: -1px;
+    border-top-color: var(--text-primary);
+    border-left-color: var(--text-primary);
+}
+
+.hyper-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-color: var(--text-primary);
+    border-right-color: var(--text-primary);
+}
+
+.hyper-card:hover::before,
+.hyper-card:hover::after {
+    width: 100%;
+    height: 100%;
+    border-color: var(--accent);
+}
+
+.hyper-card-header {
+    border-bottom: 1px solid var(--ui-border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.hyper-card-id {
+    font-family: var(--telemetry-font);
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hyper-card-category {
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.hyper-card-media-preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #08080a;
+    border: 1px solid var(--ui-border);
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.hyper-card-media-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.hyper-card-media-preview .live-thumb-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 810px;
+    border: none;
+    transform-origin: top left;
+    transform: scale(var(--thumb-scale, 0.22));
+    pointer-events: none;
+    z-index: 2;
+    background: transparent;
+}
+
+.hyper-card-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg,
+            #0b0b0e,
+            #0b0b0e 8px,
+            #070709 8px,
+            #070709 16px);
+    color: var(--text-muted);
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+}
+
+.hyper-card h2 {
+    font-family: var(--display-font);
+    font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+    line-height: 1.1;
+    margin: 0.25rem 0 0.45rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+}
+
+.hyper-card-desc {
+    font-size: 0.82rem;
+    color: #b0b0b8;
+    line-height: 1.5;
+    margin-bottom: 0.7rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hyper-card-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--ui-border);
+    padding-top: 0.6rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+}
+
+.hyper-card-footer strong {
+    color: var(--accent);
+}
+
+.hyper-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.65rem;
+    padding: 0.55rem 0.8rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    background: rgba(255, 51, 102, 0.1);
+    border: 1px solid var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hyper-card-cta:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.hyper-card-watermark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-family: var(--display-font);
+    font-size: 3.2rem;
+    opacity: 0.04;
+    font-weight: 900;
+    pointer-events: none;
+    line-height: 1;
+}
+
+/* Giant Floating 3D Text in Tunnel */
+.hyper-big-text {
+    font-family: var(--display-font);
+    font-size: clamp(2.2rem, 10vw, 13rem);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.18);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    mix-blend-mode: overlay;
+    transition: text-shadow 0.1s ease;
+}
+
+/* 3D Warp Stars */
+.hyper-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+    border-radius: 1px;
+}
+
+/* ===================================================================
+   MONUMENTAL PORTAL HERO SECTION (OPEN, SAFE-CENTERED, RESPONSIVE)
+   =================================================================== */
+.monumental-portal-hero {
+    position: fixed;
+    top: var(--nav-height);
+    bottom: var(--dock-height);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    z-index: 15;
+    pointer-events: none;
+    padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem);
+    text-align: center;
+    overflow-y: auto;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.monumental-portal-hero.tunnel-active {
+    opacity: 0;
+    transform: scale(1.12) translateY(-25px);
+    pointer-events: none !important;
+}
+
+.hero-callsign-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.74rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    max-width: 100%;
+}
+
+.hero-callsign-badge .callsign-tag {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero-callsign-badge .callsign-dot {
+    color: var(--accent-secondary);
+    font-size: 0.6rem;
+}
+
+.hero-title-wrap {
+    margin: 0.25rem 0 0.75rem;
+    max-width: 100%;
+}
+
+.hero-display-title {
+    font-family: var(--display-font);
+    font-size: clamp(1.45rem, 6.8vw, 8.2rem);
+    font-weight: 700;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0;
+    word-break: break-word;
+}
+
+.hero-display-title.crimson {
+    color: var(--accent);
+    text-shadow: 0 0 35px var(--accent-glow);
+}
+
+.hero-discipline-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-family: var(--telemetry-font);
+    font-size: clamp(0.75rem, 1.4vw, 1.05rem);
+    letter-spacing: 3.5px;
+    color: var(--accent-secondary);
+    font-weight: 700;
+    margin: 1rem 0 1.25rem;
+    text-transform: uppercase;
+}
+
+.hero-discipline-sub .divider {
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.hero-comms-capsule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--ui-border);
+    padding: 0.55rem 1.25rem;
+    backdrop-filter: blur(12px);
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    pointer-events: auto;
+    max-width: 100%;
+}
+
+.hero-comms-capsule .pill-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero-comms-capsule .pill-sep {
+    color: var(--ui-border);
+}
+
+.hero-comms-capsule .pill-copy {
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    word-break: break-all;
+}
+
+.hero-comms-capsule .pill-copy:hover {
+    color: var(--accent-secondary);
+}
+
+.hero-actions-row {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    pointer-events: auto;
+    max-width: min(92vw, 920px);
+}
+
+.hero-scroll-cue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    letter-spacing: 1.8px;
+    color: #8e8e98;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    animation: pulsePrompt 2.2s infinite ease-in-out;
+}
+
+.hero-scroll-cue .cue-arrow {
+    color: var(--accent-secondary);
+    font-weight: 700;
+}
+
+@keyframes pulsePrompt {
+    0%, 100% { opacity: 0.7; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(4px); }
+}
+
+/* ===================================================================
+   VIEW MODE SELECTOR (projects.html)
+   =================================================================== */
+.view-mode-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+}
+
+.view-mode-label {
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-right: 0.25rem;
+}
+
+.view-mode-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--ui-border);
+    color: var(--text-muted);
+    font-family: var(--telemetry-font);
+    font-size: 0.74rem;
+    letter-spacing: 1.6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all var(--timing-fast) var(--ease-precision);
+}
+
+.view-mode-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+.view-mode-btn.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(255, 51, 102, 0.12);
+    box-shadow: 0 0 12px var(--accent-glow);
+    font-weight: 700;
+}
+
+/* ===================================================================
+   UNIFIED TELEMETRY DOCK (CLEAN, SINGLE FOOTER BAR)
+   =================================================================== */
+.unified-telemetry-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: var(--dock-height);
+    padding: 0.45rem clamp(1rem, 3vw, 3.5rem);
+    background: rgba(8, 8, 12, 0.92);
+    border-top: 1px solid var(--ui-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 35;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.dock-col-left,
+.dock-col-center,
+.dock-col-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+}
+
+.dock-col-left strong,
+.dock-col-center strong {
+    color: var(--accent-secondary);
+}
+
+.dock-col-center .crimson {
+    color: var(--accent);
+}
+
+.dock-btn {
+    background: transparent;
+    border: 1px solid var(--ui-border);
+    color: var(--text-primary);
+    font-family: var(--telemetry-font);
+    font-size: 0.68rem;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.dock-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.dock-btn.primary {
+    border-color: var(--accent);
+    background: rgba(255, 51, 102, 0.15);
+    color: var(--accent);
+}
+
+.dock-btn.active {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* -------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .dock-col-center {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --dock-height: 92px;
+    }
+
+    .hyper-card {
+        width: min(86vw, 340px);
+        min-height: 330px;
+        max-height: 62dvh;
+        padding: 1rem;
+    }
+
+    .hyper-card-desc {
+        -webkit-line-clamp: 2;
+        font-size: 0.78rem;
+    }
+
+    .hero-callsign-badge {
+        font-size: 0.64rem;
+        letter-spacing: 1.2px;
+        margin-bottom: 0.65rem;
+    }
+
+    .hero-discipline-sub {
+        letter-spacing: 2px;
+        margin: 0.65rem 0 0.85rem;
+    }
+
+    .hero-comms-capsule {
+        font-size: 0.66rem;
+        padding: 0.45rem 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-comms-capsule .pill-sep {
+        display: none;
+    }
+
+    .hero-scroll-cue {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+        margin-top: 1rem;
+    }
+
+    .unified-telemetry-dock {
+        padding: 0.5rem 0.85rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+        font-size: 0.64rem;
+    }
+
+    .dock-col-left {
+        justify-content: space-between;
+        gap: 0.4rem;
+    }
+
+    .dock-col-left .dock-sep,
+    .dock-col-left .dock-fov-wrap {
+        display: none;
+    }
+
+    .dock-col-right {
+        justify-content: space-between;
+        gap: 0.4rem;
+    }
+
+    .dock-btn {
+        font-size: 0.62rem;
+        padding: 0.35rem 0.55rem;
+        letter-spacing: 1px;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+@media (min-width: 2400px) {
+    .hyper-card {
+        width: clamp(480px, 24vw, 680px);
+        min-height: 560px;
+        padding: 2.5rem;
+    }
+}

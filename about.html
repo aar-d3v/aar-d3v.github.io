@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Technical Profile, Career Timeline, and Skill Matrix for Aḥamed Al Rashādhī.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AAR // ARCHITECTURE & CV">
+    <meta property="og:description" content="Technical profile, career chronology, and capability matrix for Aḥamed Al Rashādhī — Game Developer & Full-Stack Web Engineer.">
+    <meta property="og:url" content="https://ahamedalrashadhi.dev/about.html">
+    <meta property="og:image" content="https://ahamedalrashadhi.dev/assets/clatterbridge-vp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>AAR // ARCHITECTURE</title>
+    
+    <!-- External Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Core & Modular CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/modules/cursor.css">
+</head>
+<body>
+
+    <!-- Reticle Corner Crosshairs (+) -->
+    <div class="hud-corner tl" aria-hidden="true">+ 53.4084° N</div>
+    <div class="hud-corner tr" aria-hidden="true">2.9916° W +</div>
+    <div class="hud-corner bl" aria-hidden="true">+ SYS.READY</div>
+    <div class="hud-corner br" aria-hidden="true">AAR-001 +</div>
+
+    <!-- Architectural Grid & Spatial Canvas -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+    <canvas id="webgl-surface" aria-hidden="true"></canvas>
+
+    <!-- Master Navigation HUD -->
+    <nav class="master-hud" aria-label="Main Navigation">
+        <div class="brand-telemetry">
+            <a href="index.html">SYS.OP // <span class="callsign">AḤAMED AL RASHĀDHĪ</span></a>
+            <span class="live-clock" data-live-clock>14:00:00 GMT</span>
+            <button class="audio-toggle-btn" data-audio-toggle title="Toggle telemetry sound">AUDIO: [OFF]</button>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">01. INITIATE</a>
+            <a href="projects.html">02. ENVIRONMENTS</a>
+            <a href="about.html" aria-current="page" class="active">03. ARCHITECTURE</a>
+        </div>
+    </nav>
+
+    <!-- About / Architecture Terminal -->
+    <main class="page-container">
+        <p class="eyebrow">SYSTEM PROFILE // AAR-001</p>
+        <h1 class="section-header glitch-title" data-value="ARCHITECTURE">ARCHITECTURE</h1>
+        
+        <div class="terminal-grid">
+            <!-- Left Column: Bio & Core Protocols & Skill Matrix -->
+            <section aria-labelledby="bio-heading">
+                <div class="sys-log">
+                    <p class="log-date">STATUS // 2026</p>
+                    <h2 id="bio-heading" class="log-title">Spatial systems builder & full-stack engineer</h2>
+                    <p class="log-desc">
+                        I design explorable worlds and dependable digital systems, moving between Unreal Engine environments, clinical virtual production stages, and full-stack web products. Based in Liverpool, UK (53.4084° N, 2.9916° W).
+                    </p>
+                </div>
+
+                <!-- Direct Comms Module -->
+                <div class="sys-log">
+                    <p class="log-date">SIGNAL // OPEN</p>
+                    <h2 class="log-title">Available for commissions & production</h2>
+                    <p class="log-desc" style="margin-bottom: 1rem;">
+                        Direct protocol link for production contracts, game dev commissions, and technical inquiries.
+                    </p>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn-brutalist primary" data-copy-value="hello@ahamedalrashadhi.dev" style="font-size: 0.7rem; padding: 0.6rem 1.1rem;">
+                            [ COPY COMMS EMAIL ]
+                        </button>
+                        <a href="mailto:hello@ahamedalrashadhi.dev?subject=Portfolio%20Inquiry" class="btn-brutalist" style="font-size: 0.7rem; padding: 0.6rem 1.1rem;">
+                            [ SEND EMAIL ↗ ]
+                        </a>
+                        <a href="https://github.com/aar-d3v" target="_blank" rel="noopener noreferrer" class="btn-brutalist" style="font-size: 0.7rem; padding: 0.6rem 1.1rem;">
+                            GITHUB // AAR-D3V ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Categorized Capability Matrix -->
+                <div class="matrix-group">
+                    <div class="matrix-group-title">CAPABILITY MATRIX // GAME DEV</div>
+                    <div class="skill-matrix">
+                        <span class="skill-tag">GAME DEV ARCHITECTURE</span>
+                        <span class="skill-tag">GAME DEV & WORLDBUILDING</span>
+                        <span class="skill-tag">VIRTUAL PRODUCTION (ICVFX)</span>
+                        <span class="skill-tag">AUTODESK MAYA</span>
+                        <span class="skill-tag">PBR ORM TEXTURING</span>
+                        <span class="skill-tag">BLUEPRINTS & LOGIC</span>
+                        <span class="skill-tag">LUMEN & VOLUMETRIC LIGHTING</span>
+                        <span class="skill-tag">SPATIAL SCALING & CALIBRATION</span>
+                    </div>
+                </div>
+
+                <div class="matrix-group">
+                    <div class="matrix-group-title">CAPABILITY MATRIX // WEB & SOFTWARE</div>
+                    <div class="skill-matrix">
+                        <span class="skill-tag">HTML5 / CSS3 / ES6+</span>
+                        <span class="skill-tag">REACT & NEXT.JS</span>
+                        <span class="skill-tag">NODE.JS ARCHITECTURE</span>
+                        <span class="skill-tag">DOM & LIGHTHOUSE OPTIMIZATION</span>
+                        <span class="skill-tag">GSAP 3 MOTION PHYSICS</span>
+                        <span class="skill-tag">WEBGL & CANVAS 2D</span>
+                        <span class="skill-tag">REST APIS & ROUTING</span>
+                        <span class="skill-tag">RESPONSIVE BRUTALIST UI</span>
+                    </div>
+                </div>
+
+                <!-- Download CV Card -->
+                <div class="cv-download-card">
+                    <div class="log-date">SYSTEM SPEC // CURRICULUM VITAE</div>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+                        DOCUMENTATION PACK
+                    </h3>
+                    <p class="log-desc" style="font-size: 0.85rem; margin-bottom: 1.25rem;">
+                        Verified telemetry dossier covering production milestones, engine credentials, and software architectures.
+                    </p>
+                    <button type="button" onclick="window.print()" class="btn-brutalist primary" style="width: 100%; justify-content: center;">
+                        [ EXPORT_DATA // PRINT OR SAVE PDF ]
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Column: System Logs & Chronological Career Timeline -->
+            <section aria-labelledby="timeline-heading">
+                <div class="eyebrow" style="margin-bottom: 1.5rem;">TELEMETRY CHRONOLOGY // CAREER & EDUCATION</div>
+                
+                <article class="sys-log">
+                    <p class="log-date">STATUS // CURRENT</p>
+                    <h2 id="timeline-heading" class="log-title">Full-Stack Developer — SINHRA</h2>
+                    <p class="log-desc">
+                        Architecting avant-garde luxury streetwear e-commerce infrastructure (<a href="https://sinhra.com" target="_blank" rel="noopener noreferrer" class="log-link">sinhra.com ↗</a>), bespoke checkout routing, high-performance editorial lookbooks, and sub-250ms UI motion physics.
+                    </p>
+                </article>
+
+                <article class="sys-log">
+                    <p class="log-date">STATUS // CURRENT</p>
+                    <h2 class="log-title">Full-Stack Web & Software Developer — Ahanzo Digital</h2>
+                    <p class="log-desc">
+                        Engineering commercial web applications, client-facing digital architectures, responsive design systems, and frontend performance standardizations for deployments in Liverpool, UK.
+                    </p>
+                </article>
+
+                <article class="sys-log">
+                    <p class="log-date">STATUS // ACADEMIC</p>
+                    <h2 class="log-title">Pearson BTEC Level 3 Extended Diploma in Game Development</h2>
+                    <p class="log-desc">
+                        City of Liverpool College. Specialized in Game Development, Autodesk Maya hard-surface modelling, Virtual Production pipelines, PBR material creation, and real-time lighting.
+                    </p>
+                </article>
+
+                <!-- Hardware & Production Station Telemetry -->
+                <div style="background: var(--bg-panel); border: 1px solid var(--ui-border); padding: 1.5rem; margin-top: 2rem;">
+                    <div class="log-date">RIG TELEMETRY // PRODUCTION WORKSTATION</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.75rem; font-family: var(--telemetry-font); font-size: 0.75rem;">
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.65rem;">PRIMARY DCC</span>
+                            <span style="color: var(--text-primary); font-weight: bold;">AUTODESK MAYA</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.65rem;">REAL-TIME CORE</span>
+                            <span style="color: var(--accent); font-weight: bold;">GAME DEV // 1:1 SCALE</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.65rem;">CALIBRATION</span>
+                            <span style="color: var(--text-primary); font-weight: bold;">1:1 METRIC SCALE</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.65rem;">BASE STATION</span>
+                            <span style="color: var(--accent-secondary); font-weight: bold;">LIVERPOOL, UK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Animation & Logic Engines -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/utils/glitch.js"></script>
+    <script src="js/components/cursor.js"></script>
+</body>
+</html>

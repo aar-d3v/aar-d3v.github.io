@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aḥamed Al Rashādhī // Game Developer and Full-Stack Web Engineer.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AAR // SPATIAL ENGINEERING">
+    <meta property="og:description" content="Game Developer & Full-Stack Web Engineer — Real-time 3D environments, virtual production, and modern web architecture.">
+    <meta property="og:url" content="https://ahamedalrashadhi.dev">
+    <meta property="og:image" content="https://ahamedalrashadhi.dev/assets/clatterbridge-vp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>AAR // SPATIAL ENGINEERING</title>
+
+    <!-- External Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core & Modular CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/modules/cursor.css">
+    <link rel="stylesheet" href="css/modules/hyperScroll.css">
+    <link rel="stylesheet" href="css/modules/monitor.css">
+</head>
+
+<body style="overflow: hidden;">
+
+    <!-- Reticle Corner Crosshairs (+) -->
+    <div class="hud-corner tl" aria-hidden="true">+ 53.4084° N</div>
+    <div class="hud-corner tr" aria-hidden="true">2.9916° W +</div>
+    <div class="hud-corner bl" aria-hidden="true">+ SYS.READY</div>
+    <div class="hud-corner br" aria-hidden="true">AAR-001 +</div>
+
+    <!-- Architectural Grid, Scanline & Spatial Mesh Canvas -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+    <canvas id="webgl-surface" aria-hidden="true"></canvas>
+
+    <!-- Master Navigation HUD -->
+    <nav class="master-hud" aria-label="Main Navigation">
+        <div class="brand-telemetry">
+            <a href="index.html">SYS.OP // <span class="callsign">AḤAMED AL RASHĀDHĪ</span></a>
+            <span class="live-clock" data-live-clock>14:00:00 GMT</span>
+            <button class="audio-toggle-btn" data-audio-toggle title="Toggle telemetry sound">AUDIO: [OFF]</button>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" aria-current="page" class="active">01. INITIATE</a>
+            <a href="projects.html#grid">02. ENVIRONMENTS</a>
+            <a href="about.html">03. ARCHITECTURE</a>
+        </div>
+    </nav>
+
+    <!-- 3D Hyper Scroll Infinite World Stage (Primary Landing Section) -->
+    <div class="hyper-viewport" id="hyper-viewport">
+        <div class="hyper-world" id="hyper-world"></div>
+    </div>
+
+    <!-- Monumental Portal Hero Section (Open, Cinematic, Non-Boxed) -->
+    <section class="monumental-portal-hero" id="portal-hero">
+        <div class="hero-callsign-badge">
+            <span class="callsign-tag">SYS.OP // AḤAMED AL RASHĀDHĪ</span>
+            <span class="callsign-dot">●</span>
+            <span class="callsign-coords">LIVERPOOL, UK [53.4084° N, 2.9916° W]</span>
+        </div>
+
+        <div class="hero-title-wrap">
+            <h1 class="hero-display-title">SPATIAL</h1>
+            <h1 class="hero-display-title crimson glitch-title" data-value="ENGINEERING">ENGINEERING</h1>
+        </div>
+
+        <div class="hero-discipline-sub">
+            <span>GAME DEV</span>
+            <span class="divider">✕</span>
+            <span>FULL-STACK WEB</span>
+        </div>
+
+        <div class="hero-comms-capsule">
+            <span class="pill-status">● AVAILABLE // 2026</span>
+            <span class="pill-sep">|</span>
+            <span class="pill-copy copy-trigger-wrap" data-copy-value="hello@ahamedalrashadhi.dev"
+                title="Click to copy protocol email">
+                hello@ahamedalrashadhi.dev
+            </span>
+        </div>
+
+        <div class="hero-actions-row">
+            <button id="hero-enter-warp" class="btn-brutalist primary">
+                [ ⚡ ENTER 3D HYPER TUNNEL ]
+            </button>
+            <button id="hero-open-monitor" class="btn-brutalist">
+                [ 🖥️ PRO DISPLAY WORKSTATION ]
+            </button>
+            <a href="projects.html#grid" class="btn-brutalist">
+                [ 02. EXPLORE DIVISIONS → ]
+            </a>
+        </div>
+
+        <div class="hero-scroll-cue">
+            <span class="cue-arrow">↓</span>
+            <span>SCROLL, DRAG, OR USE ARROW KEYS TO DIVE INTO 3D WARP</span>
+            <span class="cue-arrow">↓</span>
+        </div>
+    </section>
+
+    <!-- Unified Telemetry Dock (Clean, Single Footer Bar — Zero Overlaps) -->
+    <footer class="unified-telemetry-dock">
+        <div class="dock-col-left">
+            <span>STATUS: <strong style="color: var(--accent);">AVAILABLE // 2026</strong></span>
+            <span class="dock-sep" style="color: var(--ui-border);">|</span>
+            <span class="copy-trigger-wrap" data-copy-value="hello@ahamedalrashadhi.dev" style="cursor: pointer;"
+                title="Click to copy">
+                hello@ahamedalrashadhi.dev
+            </span>
+            <span class="dock-sep" style="color: var(--ui-border);">|</span>
+            <span class="dock-fov-wrap">FOV: <strong id="fov-readout">1000px</strong></span>
+        </div>
+
+        <div class="dock-col-center">
+            <span>VELOCITY: <strong id="vel-readout" class="crimson">0.00</strong></span>
+            <span style="color: var(--ui-border);">|</span>
+            <span>DEPTH: <strong id="coord-readout">0000</strong></span>
+            <span style="color: var(--ui-border);">|</span>
+            <span>FPS: <strong id="fps-readout">60</strong></span>
+            <button id="dock-autopilot-btn" class="dock-btn">[ ⚡ CRUISE: OFF ]</button>
+        </div>
+
+        <div class="dock-col-right">
+            <button id="dock-monitor-btn" class="dock-btn">[ 🖥️ PRO DISPLAY ]</button>
+            <a href="projects.html#grid" class="dock-btn primary">[ 02. DIVISIONS GRID → ]</a>
+            <a href="about.html" class="dock-btn">[ 03. SPECS ]</a>
+        </div>
+    </footer>
+
+    <!-- Spatial Pro Display Live Preview Modal Overlay -->
+    <div id="monitor-modal-overlay" class="monitor-modal-overlay" data-lenis-prevent="true" aria-modal="true"
+        role="dialog">
+        <div class="spatial-pro-display view-desktop" id="spatial-pro-display" data-lenis-prevent="true">
+            <!-- Header Bar -->
+            <header class="display-header-bar">
+                <div class="display-window-controls">
+                    <span class="window-pip red"></span>
+                    <span class="window-pip amber"></span>
+                    <span class="window-pip green"></span>
+                </div>
+
+                <div class="display-active-title" id="display-active-title">SINHRA // LUXURY E-COMMERCE</div>
+
+                <div class="display-header-actions">
+                    <button class="mode-btn active" data-device="desktop">DESKTOP</button>
+                    <button class="mode-btn" data-device="tablet">TABLET</button>
+                    <button class="mode-btn" data-device="mobile">MOBILE</button>
+                    <button id="btn-crt-switch" class="mode-btn active">CRT: [ON]</button>
+                    <button class="btn-close-display" aria-label="Close display">[ ESC / CLOSE ]</button>
+                </div>
+            </header>
+
+            <!-- URL Strip -->
+            <div class="display-url-bar">
+                <div class="url-capsule">
+                    <span class="url-protocol">HTTPS://</span>
+                    <span class="url-text">sinhra.com/archive-lookbook</span>
+                </div>
+                <div class="url-status-pings">
+                    <span>LATENCY: <strong>14MS</strong></span>
+                    <span>CORE: <strong class="live-engine-tag">REACT 19 / NODE</strong></span>
+                </div>
+            </div>
+
+            <!-- Scrollable Glass Screen -->
+            <div class="display-viewport-canvas-area" data-lenis-prevent="true">
+                <div class="display-crt-scanline"></div>
+
+                <!-- PREVIEW 01: SINHRA LIVE SITE (WEB DEV) -->
+                <div class="preview-project-pane live-embed-pane active" id="pane-sinhra">
+                    <div class="live-site-frame-wrap">
+                        <div class="live-site-notice">
+                            <span>LIVE EMBED // <strong>SINHRA.COM</strong> (If blocked by site security headers, open directly →)</span>
+                            <a href="https://sinhra.com" target="_blank" rel="noopener noreferrer" class="live-site-external-btn">[ OPEN SINHRA.COM ↗ ]</a>
+                        </div>
+                        <iframe class="live-site-iframe" data-src="https://sinhra.com" title="Sinhra Live Website Preview" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- PREVIEW 02: AHANZO LIVE SITE (WEB DEV) -->
+                <div class="preview-project-pane live-embed-pane" id="pane-ahanzo">
+                    <div class="live-site-frame-wrap">
+                        <div class="live-site-notice">
+                            <span>LIVE EMBED // <strong>AHANZO.COM</strong> (If blocked by site security headers, open directly →)</span>
+                            <a href="https://ahanzo.com" target="_blank" rel="noopener noreferrer" class="live-site-external-btn">[ OPEN AHANZO.COM ↗ ]</a>
+                        </div>
+                        <iframe class="live-site-iframe" data-src="https://ahanzo.com" title="Ahanzo Live Website Preview" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- PREVIEW 03: CLATTERBRIDGE VP (GAME DEV) -->
+                <div class="preview-project-pane" id="pane-clatterbridge">
+                    <div class="clatterbridge-showcase-layout">
+                        <h2 style="font-family: var(--display-font); font-size: 1.8rem;">
+                            CLATTERBRIDGE VP // 1:1 CLINICAL SCALE
+                        </h2>
+                        <p style="font-family: var(--telemetry-font); font-size: 0.75rem; color: var(--accent);">
+                            LEAD GAME DEVELOPER // 1:1 CLINICAL VIRTUAL PRODUCTION
+                        </p>
+
+                        <div class="vp-interactive-stage-container">
+                            <canvas id="vp-live-canvas" class="vp-live-canvas"></canvas>
+                            <div class="vp-telemetry-overlay">
+                                <div>ROOM: <strong>BRACHYTHERAPY SUITE</strong></div>
+                                <div>CALIBRATION: <strong>85CM RIM / 110CM SAFE</strong></div>
+                                <div>TRACKING: <strong>nDISPLAY / ICVFX ALIGNED</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="display-specs-drawer">
+                        <span class="eyebrow">GAME DEV // SPATIAL SPECIFICATIONS</span>
+                        <div class="display-specs-grid">
+                            <div class="spec-data-cell">
+                                <label>1:1 CLINICAL ACCURACY</label>
+                                <p>Calibrated directly against Clatterbridge Cancer Centre hospital blueprints for
+                                    mobile radiation safes and treatment arm axes.</p>
+                            </div>
+                            <div class="spec-data-cell">
+                                <label>MATERIAL PIPELINE</label>
+                                <p>Packed PBR ORM textures (Occlusion, Roughness, Metallic) authored in Maya for locked
+                                    60FPS memory budgets.</p>
+                            </div>
+                            <div class="spec-data-cell">
+                                <label>TARGET PLATFORM</label>
+                                <p>Engineered for high-fidelity in-camera visual effects (ICVFX) on LED volumes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PREVIEW 04: LAST SIGNAL (GAME DEV) -->
+                <div class="preview-project-pane" id="pane-last-signal">
+                    <div class="lastsignal-showcase-layout">
+                        <h2 style="font-family: var(--display-font); font-size: 1.8rem; text-align: center;">
+                            LAST SIGNAL // BUNKER TELEMETRY
+                        </h2>
+                        <p
+                            style="font-family: var(--telemetry-font); font-size: 0.75rem; color: var(--accent); margin-bottom: 1.5rem;">
+                            SOLO GAME DEVELOPER // ATMOSPHERIC 3D WORLD
+                        </p>
+
+                        <div class="signal-radar-disc">
+                            <div class="signal-radar-beam"></div>
+                            <div
+                                style="width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent);">
+                            </div>
+                        </div>
+
+                        <div
+                            style="font-family: var(--telemetry-font); font-size: 0.8rem; color: #888; text-align: center; margin-top: 1rem;">
+                            <div>DETECTED FREQUENCY // 142.80 MHz</div>
+                            <div>NARRATIVE SCANNER MECHANIC ACTIVE</div>
+                        </div>
+                    </div>
+
+                    <div class="display-specs-drawer">
+                        <span class="eyebrow">GAME DEV // NARRATIVE ARCHITECTURE</span>
+                        <div class="display-specs-grid">
+                            <div class="spec-data-cell">
+                                <label>ENVIRONMENTAL STORYTELLING</label>
+                                <p>Non-linear environmental navigation routes in a brutalist decommissioned telemetry
+                                    bunker.</p>
+                            </div>
+                            <div class="spec-data-cell">
+                                <label>BLUEPRINT MECHANICS</label>
+                                <p>Custom player frequency scanner mechanic linking radio waves to spatial sound cues.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation & Logic Engines -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/utils/glitch.js"></script>
+    <script src="js/dataLoader.js"></script>
+    <script src="js/components/hyperScroll.js"></script>
+    <script src="js/components/monitor.js"></script>
+    <script src="js/components/cursor.js"></script>
+</body>
+
+</html>
