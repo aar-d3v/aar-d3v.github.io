@@ -305,8 +305,35 @@
     font-size: 0.92rem;
     line-height: 1.65;
     color: #c4c4cc;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.15rem;
+}
+
+.node-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+    padding: 0.85rem;
+    background: rgba(5, 5, 8, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 2px solid var(--accent-secondary);
     flex-grow: 1;
+}
+
+.node-highlight-row {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #b4b4be;
+}
+
+.node-highlight-key {
+    font-family: var(--telemetry-font);
+    font-size: 0.65rem;
+    color: var(--accent-secondary);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.15rem;
 }
 
 .skill-matrix {

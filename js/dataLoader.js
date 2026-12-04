@@ -30,6 +30,21 @@ function createProjectNode(project) {
 
     const isGameDev = project.category_filter === 'gamedev' || project.category_filter === 'ue5';
 
+    let highlightsHtml = '';
+    if (project.technical_breakdown) {
+        const entries = Object.entries(project.technical_breakdown).slice(0, 3);
+        highlightsHtml = `
+            <div class="node-highlights">
+                ${entries.map(([key, val]) => `
+                    <div class="node-highlight-row">
+                        <span class="node-highlight-key">// ${key.replace(/_/g, ' ')}</span>
+                        <span>${val}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
     article.innerHTML = `
         <div class="node-header">
             <span class="node-databank-id">${project.databank_id}</span>
@@ -58,11 +73,13 @@ function createProjectNode(project) {
 
         <div class="node-specs">
             <span>ROLE: <span class="val">${project.role}</span></span>
-            <span>ENGINE: <span class="val">${project.engine}</span></span>
+            <span>SCOPE: <span class="val">${project.team_size || project.engine}</span></span>
         </div>
 
         <h3 class="project-title">${project.title}</h3>
         <p class="project-summary">${project.summary}</p>
+
+        ${highlightsHtml}
 
         <div class="skill-matrix" style="margin-bottom: 1rem;">
             ${tagsHtml}

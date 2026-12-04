@@ -283,15 +283,15 @@
 
 .preview-project-pane.live-embed-pane {
     padding: 0;
-    height: 100%;
+    height: auto;
+    min-height: 100%;
 }
 
 .live-site-frame-wrap {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100%;
-    min-height: 100%;
+    min-height: 58dvh;
 }
 
 .live-site-notice {
