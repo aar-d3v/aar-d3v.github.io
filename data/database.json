@@ -34,23 +34,23 @@
     {
       "id": "last_remnants",
       "databank_id": "DATABANK.02",
-      "title": "LAST REMNANTS - ECHOES OF TIME",
+      "title": "LAST REMNANTS : ECHOES OF TIME",
       "category": "GAME DEV",
       "category_filter": "gamedev",
       "role": "SOLO GAME DEVELOPER",
-      "team_size": "Final Major Project",
-      "engine": "GAME DEV // 3D WORLD",
-      "tools": ["Game Dev", "Unreal Engine", "Blueprints", "Lumen", "Volumetric Lighting"],
+      "team_size": "Level 3 Final Major Project (Unit 8)",
+      "engine": "GAME DEV // 3D PROTOTYPE",
+      "tools": ["Game Dev", "Post Process Materials", "Custom Stencil", "Blueprints", "Quixel Megascans", "Audacity"],
       "media": "assets/last-remnants/01-hero-skyscraper.jpg",
-      "media_alt": "Last Remnants - Echoes of Time post-apocalyptic ruined skyline and glowing temporal anomaly",
-      "summary": "Post-apocalyptic 3D exploration project featuring ruined urban architecture, flooded wetland environments, shipping-container outposts, volumetric atmospheric lighting, and temporal energy anomalies.",
+      "media_alt": "Last Remnants: Echoes of Time post-apocalyptic ruined skyline and glowing temporal anomaly",
+      "summary": "Post-apocalyptic 3D exploration prototype centered on time and environmental storytelling. Features a custom signal scanner built with Post Process Materials and Custom Stencil rendering, third-person locomotion (sprinting, crouching, footstep audio), signal recovery, HUD counter, and atmospheric fog, rain, and temporal energy anomalies.",
       "technical_breakdown": {
-        "narrative_architecture": "Brutalist decommissioned bunker structural layouts with subtle environmental navigation cues.",
-        "interactive_mechanic": "Custom player frequency scanner mechanic built in Unreal Blueprints to decrypt audio logs and reveal spatial pathing.",
-        "lighting_pipeline": "Lumen dynamic global illumination with volumetric fog and calibrated contrast ratios for psychological tension.",
-        "asset_pipeline": "Modular architectural kit authored in Autodesk Maya and assembled directly in engine."
+        "scanner_system": "Custom player signal scanner built with Post Process Materials and Custom Stencil masks to reveal and recover lost signals across the world.",
+        "gameplay_mechanics": "Third-person controller featuring sprinting, crouching, interaction prompts, signal collection counter, footstep audio, and a main menu system.",
+        "narrative_architecture": "Non-linear environmental storytelling across ruined skyscrapers, flooded wetlands, and a container outpost—conveying a forgotten past without voiceovers.",
+        "atmosphere_pipeline": "Volumetric fog, rain, emissive cyan particle anomalies, Quixel Megascans surfaces, and custom ambient audio edited in Audacity."
       },
-      "tags": ["GAME DEV", "LIGHTING / LOOKDEV", "BLUEPRINTS", "ENVIRONMENT ART", "ATMOSPHERIC"]
+      "tags": ["GAME DEV", "POST PROCESS SCANNER", "CUSTOM STENCIL", "BLUEPRINTS", "ATMOSPHERIC", "3D PROTOTYPE"]
     },
     {
       "id": "sinhra",
