@@ -36,6 +36,12 @@
             url: "ahamedalrashadhi.dev/untrodden-realms",
             engine: "GAME DEV // IN-ENGINE GALLERY",
             paneId: "pane-untrodden-realms"
+        },
+        last_remnants_lvl2: {
+            title: "LAST REMNANTS // LEVEL 2 FMP",
+            url: "ahamedalrashadhi.dev/last-remnants-fmp",
+            engine: "GAME DEV // IN-ENGINE GALLERY",
+            paneId: "pane-last-remnants-lvl2"
         }
     };
 
@@ -317,6 +323,7 @@
         initSinhraActions();
         initGallery('pane-last-remnants');
         initGallery('pane-untrodden-realms');
+        initGallery('pane-last-remnants-lvl2');
 
         window.openProjectMonitor = openMonitor;
         window.closeProjectMonitor = closeMonitor;

@@ -114,6 +114,26 @@
         "locomotion_&_ui": "Integrated GASP motion-matching locomotion and engineered full Main, Pause, Save, Load, Teleport, and Credits UI state/input handling."
       },
       "tags": ["GAME DEV", "GASP LOCOMOTION", "BLUEPRINTS", "3 REALMS", "SAVE/LOAD UI", "ATMOSPHERIC"]
+    },
+    {
+      "id": "last_remnants_lvl2",
+      "databank_id": "DATABANK.06",
+      "title": "LAST REMNANTS",
+      "category": "GAME DEV",
+      "category_filter": "gamedev",
+      "role": "SOLO GAME DEVELOPER",
+      "team_size": "Level 2 Final Major Project (Unit 8)",
+      "engine": "GAME DEV // WALKING SIM",
+      "tools": ["Game Dev", "Blueprints", "PBR Textures (AO/Normal/Roughness)", "Quixel Megascans", "Photoshop"],
+      "media": "assets/last-remnants-lvl2/01-skyline-fog.jpg",
+      "media_alt": "Last Remnants post-apocalyptic overgrown skyline and volumetric fog",
+      "summary": "First/third-person post-apocalyptic walking simulator set in a nature-reclaimed city. Built over 10 weeks featuring seamless 1st/3rd-person camera switching, a working flashlight system, Save/Load progression, and weathered PBR environments inspired by The Last of Us and Metro Exodus.",
+      "technical_breakdown": {
+        "camera_&_mechanics": "Seamless Blueprint toggle between First-Person and Third-Person perspectives paired with a functional flashlight system.",
+        "environment_&_pbr": "Overgrown skyscrapers, collapsed overpass, winding river, and weathered telephone booth using Base Colour, Normal, Roughness, and AO maps.",
+        "ui_&_progression": "Full PC UI suite including Main Menu, Options Menu, Pause Menu, and working Save/Load game state persistence."
+      },
+      "tags": ["GAME DEV", "1ST/3RD PERSON", "FLASHLIGHT", "SAVE/LOAD", "PBR MATERIALS", "POST-APOCALYPTIC"]
     }
   ],
   "timeline": [
