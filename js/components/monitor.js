@@ -303,6 +303,7 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (document.querySelector('.spatial-lightbox.open')) return;
             if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
                 closeMonitor();
             }
