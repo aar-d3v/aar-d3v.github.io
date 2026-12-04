@@ -25,11 +25,11 @@
             engine: "GAME DEV // 1:1 SCALE",
             paneId: "pane-clatterbridge"
         },
-        last_signal: {
-            title: "LAST SIGNAL // ATMOSPHERIC TELEMETRY",
-            url: "ahamedalrashadhi.dev/last-signal",
-            engine: "GAME DEV // ATMOSPHERIC",
-            paneId: "pane-last-signal"
+        last_remnants: {
+            title: "LAST REMNANTS - ECHOES OF TIME // 3D WORLD",
+            url: "ahamedalrashadhi.dev/last-remnants",
+            engine: "GAME DEV // IN-ENGINE GALLERY",
+            paneId: "pane-last-remnants"
         }
     };
 
@@ -203,6 +203,33 @@
         }
     }
 
+    function initRemnantsGallery() {
+        const pane = document.getElementById('pane-last-remnants');
+        if (!pane) return;
+
+        const stageImg = pane.querySelector('.remnants-stage-img');
+        const counter = pane.querySelector('.remnants-counter');
+        const thumbs = Array.from(pane.querySelectorAll('.remnants-thumb-btn'));
+        const prevBtn = pane.querySelector('.remnants-prev');
+        const nextBtn = pane.querySelector('.remnants-next');
+        if (!stageImg || thumbs.length === 0) return;
+
+        let currentIndex = 0;
+
+        function showFrame(idx) {
+            currentIndex = ((idx % thumbs.length) + thumbs.length) % thumbs.length;
+            const activeThumb = thumbs[currentIndex];
+            const src = activeThumb.getAttribute('data-src');
+            if (src) stageImg.setAttribute('src', src);
+            if (counter) counter.textContent = `FRAME ${String(currentIndex + 1).padStart(2, '0')} / ${String(thumbs.length).padStart(2, '0')}`;
+            thumbs.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
+        }
+
+        thumbs.forEach((btn, i) => btn.addEventListener('click', () => showFrame(i)));
+        if (prevBtn) prevBtn.addEventListener('click', () => showFrame(currentIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showFrame(currentIndex + 1));
+    }
+
     function initSinhraActions() {
         let cartCount = 0;
         const countBadge = document.getElementById('sinhra-cart-badge');
@@ -282,6 +309,7 @@
         }
 
         initSinhraActions();
+        initRemnantsGallery();
 
         window.openProjectMonitor = openMonitor;
         window.closeProjectMonitor = closeMonitor;

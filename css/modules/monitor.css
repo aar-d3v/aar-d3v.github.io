@@ -555,38 +555,115 @@
     color: var(--accent);
 }
 
-/* 4. LAST SIGNAL BUNKER TELEMETRY PREVIEW */
-.lastsignal-showcase-layout {
+/* 4. LAST REMNANTS - ECHOES OF TIME IN-ENGINE GALLERY PREVIEW */
+.remnants-showcase-layout {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    align-items: center;
+    gap: 1.25rem;
 }
 
-.signal-radar-disc {
-    width: min(70vw, 320px);
-    height: min(70vw, 320px);
-    border-radius: 50%;
-    border: 1px solid rgba(255, 51, 102, 0.35);
+.remnants-gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.remnants-stage-frame {
     position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 58dvh;
+    background: #030305;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 28px var(--accent-glow);
+    border-radius: 4px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 50px rgba(255, 51, 102, 0.1);
 }
 
-.signal-radar-beam {
-    position: absolute;
+.remnants-stage-img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, rgba(255, 51, 102, 0.4) 0deg, transparent 55deg);
-    animation: radar-sweep 3.6s linear infinite;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s ease;
 }
 
-@keyframes radar-sweep {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.remnants-stage-hud {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.65rem 1rem;
+    background: linear-gradient(to top, rgba(5, 5, 8, 0.92), transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.7rem;
+    color: var(--text-primary);
+}
+
+.remnants-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.remnants-nav-btn {
+    background: rgba(10, 10, 14, 0.85);
+    border: 1px solid var(--ui-border);
+    color: var(--text-primary);
+    font-family: var(--telemetry-font);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.remnants-nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.remnants-thumb-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.6rem;
+}
+
+.remnants-thumb-btn {
+    padding: 0;
+    border: 1px solid var(--ui-border);
+    background: #08080c;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.remnants-thumb-btn:hover {
+    opacity: 0.9;
+    border-color: var(--text-muted);
+}
+
+.remnants-thumb-btn.active {
+    opacity: 1;
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.remnants-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 /* -------------------------------------------------------------
