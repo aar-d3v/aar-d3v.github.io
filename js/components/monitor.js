@@ -26,10 +26,16 @@
             paneId: "pane-clatterbridge"
         },
         last_remnants: {
-            title: "LAST REMNANTS - ECHOES OF TIME // 3D WORLD",
+            title: "LAST REMNANTS : ECHOES OF TIME // 3D WORLD",
             url: "ahamedalrashadhi.dev/last-remnants",
             engine: "GAME DEV // IN-ENGINE GALLERY",
             paneId: "pane-last-remnants"
+        },
+        untrodden_realms: {
+            title: "UNTRODDEN REALMS // 3-REALM EXPLORATION",
+            url: "ahamedalrashadhi.dev/untrodden-realms",
+            engine: "GAME DEV // IN-ENGINE GALLERY",
+            paneId: "pane-untrodden-realms"
         }
     };
 
@@ -203,8 +209,8 @@
         }
     }
 
-    function initRemnantsGallery() {
-        const pane = document.getElementById('pane-last-remnants');
+    function initGallery(paneId) {
+        const pane = document.getElementById(paneId);
         if (!pane) return;
 
         const stageImg = pane.querySelector('.remnants-stage-img');
@@ -309,7 +315,8 @@
         }
 
         initSinhraActions();
-        initRemnantsGallery();
+        initGallery('pane-last-remnants');
+        initGallery('pane-untrodden-realms');
 
         window.openProjectMonitor = openMonitor;
         window.closeProjectMonitor = closeMonitor;

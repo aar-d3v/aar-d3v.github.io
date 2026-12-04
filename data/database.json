@@ -94,6 +94,26 @@
         "scalability": "Componentized design systems enabling rapid iteration and seamless maintenance across client production tiers."
       },
       "tags": ["WEB DEV", "COMMERCIAL SYSTEMS", "REACT", "DOM OPTIMIZATION", "RESPONSIVE UI"]
+    },
+    {
+      "id": "untrodden_realms",
+      "databank_id": "DATABANK.05",
+      "title": "UNTRODDEN REALMS",
+      "category": "GAME DEV",
+      "category_filter": "gamedev",
+      "role": "SOLO GAME DEVELOPER",
+      "team_size": "Level 3 Units 5–7 (10-Week Production)",
+      "engine": "GAME DEV // 3D EXPLORATION",
+      "tools": ["Game Dev", "GASP Motion Matching", "Blueprints", "Save/Load UI", "Custom Audio"],
+      "media": "assets/untrodden-realms/01-pyramid-entrance.jpg",
+      "media_alt": "Untrodden Realms Egyptian pyramid temple entrance with Anubis guardian statues",
+      "summary": "3D time-travel walking simulator spanning three distinct cultural realms—Egypt, Japan, and Sri Lanka—where players traverse atmospheric environments to recover stolen family artefacts. Built with proximity interaction mechanics, GASP motion-matching locomotion, teleportation between realms, and full Save/Load UI architecture.",
+      "technical_breakdown": {
+        "multi_realm_worlds": "Three distinct explorable realms: Egypt (pyramids & desert sandstorms), Japan (misty Torii shrine), and Sri Lanka (ancient fire-altar temple & river oasis).",
+        "interaction_&_telemetry": "Blueprint proximity detection and input triggers for artefact recovery paired with live Objective HUD tracking and realm teleportation.",
+        "locomotion_&_ui": "Integrated GASP motion-matching locomotion and engineered full Main, Pause, Save, Load, Teleport, and Credits UI state/input handling."
+      },
+      "tags": ["GAME DEV", "GASP LOCOMOTION", "BLUEPRINTS", "3 REALMS", "SAVE/LOAD UI", "ATMOSPHERIC"]
     }
   ],
   "timeline": [
