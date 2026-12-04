@@ -283,6 +283,15 @@
             }
             if (alpha < 0) alpha = 0;
             item.el.style.opacity = alpha;
+            item.el.style.visibility = alpha <= 0.01 ? 'hidden' : 'visible';
+
+            if (item.type === 'card') {
+                const isInteractive = alpha > 0.12 && vizZ <= 240 && !(viewport && viewport.classList.contains('at-hero'));
+                item.el.style.pointerEvents = isInteractive ? 'auto' : 'none';
+                item.el.style.zIndex = Math.round(vizZ + 4000);
+            } else {
+                item.el.style.pointerEvents = 'none';
+            }
 
             if (alpha > 0) {
                 let transform = `translate3d(${item.x}px, ${item.y}px, ${vizZ}px)`;

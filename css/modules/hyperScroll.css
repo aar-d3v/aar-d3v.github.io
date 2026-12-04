@@ -582,59 +582,115 @@
 
 @media (max-width: 640px) {
     :root {
-        --dock-height: 92px;
+        --dock-height: 82px;
+    }
+
+    .monumental-portal-hero {
+        padding: 0.85rem 1rem;
     }
 
     .hyper-card {
-        width: min(86vw, 340px);
-        min-height: 330px;
-        max-height: 62dvh;
-        padding: 1rem;
+        width: min(88vw, 330px);
+        min-height: 310px;
+        max-height: 60dvh;
+        padding: 0.95rem;
+    }
+
+    .hyper-card h2 {
+        font-size: 1rem;
     }
 
     .hyper-card-desc {
         -webkit-line-clamp: 2;
-        font-size: 0.78rem;
+        font-size: 0.74rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hyper-card-cta {
+        font-size: 0.62rem;
+        padding: 0.45rem 0.6rem;
+        margin-top: 0.5rem;
     }
 
     .hero-callsign-badge {
-        font-size: 0.64rem;
-        letter-spacing: 1.2px;
-        margin-bottom: 0.65rem;
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.45rem;
+        gap: 0.25rem 0.5rem;
+    }
+
+    .hero-title-wrap {
+        margin: 0.15rem 0 0.4rem;
     }
 
     .hero-discipline-sub {
+        font-size: 0.68rem;
         letter-spacing: 2px;
-        margin: 0.65rem 0 0.85rem;
+        margin: 0.45rem 0 0.65rem;
+        gap: 0.5rem;
     }
 
     .hero-comms-capsule {
-        font-size: 0.66rem;
-        padding: 0.45rem 0.85rem;
-        margin-bottom: 1rem;
+        font-size: 0.62rem;
+        padding: 0.4rem 0.75rem;
+        margin-bottom: 0.75rem;
+        gap: 0.35rem 0.65rem;
     }
 
     .hero-comms-capsule .pill-sep {
         display: none;
     }
 
+    .hero-actions-row {
+        width: 100%;
+        max-width: 310px;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .hero-actions-row .btn-brutalist {
+        width: 100%;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.64rem;
+    }
+
     .hero-scroll-cue {
-        font-size: 0.6rem;
-        letter-spacing: 1px;
-        margin-top: 1rem;
+        font-size: 0.56rem;
+        letter-spacing: 0.9px;
+        margin-top: 0.75rem;
+        gap: 0.4rem;
+    }
+
+    .view-mode-bar {
+        gap: 0.45rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .view-mode-label {
+        width: 100%;
+        font-size: 0.62rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .view-mode-btn {
+        font-size: 0.58rem;
+        letter-spacing: 0.8px;
+        padding: 0.45rem 0.55rem;
+        flex: 1 1 auto;
+        text-align: center;
     }
 
     .unified-telemetry-dock {
-        padding: 0.5rem 0.85rem;
+        padding: 0.45rem 0.75rem;
         flex-direction: column;
         align-items: stretch;
-        gap: 0.45rem;
-        font-size: 0.64rem;
+        gap: 0.4rem;
+        font-size: 0.6rem;
     }
 
     .dock-col-left {
         justify-content: space-between;
-        gap: 0.4rem;
+        gap: 0.35rem;
     }
 
     .dock-col-left .dock-sep,
@@ -643,16 +699,18 @@
     }
 
     .dock-col-right {
-        justify-content: space-between;
-        gap: 0.4rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.35rem;
     }
 
     .dock-btn {
-        font-size: 0.62rem;
-        padding: 0.35rem 0.55rem;
-        letter-spacing: 1px;
-        flex: 1 1 auto;
+        font-size: 0.56rem;
+        padding: 0.34rem 0.25rem;
+        letter-spacing: 0.5px;
         text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 
