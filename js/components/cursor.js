@@ -52,10 +52,11 @@
     let tagY = mouseY + 18;
 
     const targetSelectors =
-        "a, button, .project-node, .hyper-card, .filter-btn, .btn-brutalist, .dock-btn, .view-mode-btn, .copy-trigger-wrap, .mode-btn";
+        "a, button, .project-node, .hyper-card, .filter-btn, .btn-brutalist, .dock-btn, .view-mode-btn, .copy-trigger-wrap, .mode-btn, .remnants-stage-img";
 
     function getActionLabel(el) {
         if (!el) return "";
+        if (el.matches(".remnants-stage-img")) return "[ ZOOM ⌖ ]";
         if (el.matches(".copy-trigger-wrap, [data-copy-value]")) return "[ COPY ]";
         if (el.matches(".project-node, .hyper-card, .preview-in-monitor-btn, .hyper-card-cta")) return "[ INSPECT ]";
         if (el.matches("a")) return "[ NAV ↗ ]";

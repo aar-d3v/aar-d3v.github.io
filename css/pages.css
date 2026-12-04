@@ -23,6 +23,22 @@
     pointer-events: auto;
 }
 
+@media (max-width: 768px) {
+    .page-container.tunnel-mode-header {
+        padding-top: calc(var(--nav-height) + 1rem);
+    }
+
+    .page-container.tunnel-mode-header .section-header {
+        font-size: 1.45rem;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .page-container.tunnel-mode-header .view-mode-bar {
+        margin-bottom: 0.5rem;
+    }
+}
+
 .eyebrow {
     font-family: var(--telemetry-font);
     font-size: 0.72rem;
