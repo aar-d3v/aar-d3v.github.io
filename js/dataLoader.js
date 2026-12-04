@@ -39,7 +39,7 @@ function createProjectNode(project) {
         </div>
 
         <div class="node-media-container">
-            ${project.live_url ? `<iframe class="live-thumb-iframe" src="${project.live_url}" title="${project.title} Live Preview" loading="lazy" tabindex="-1"></iframe>` : ''}
+            ${project.live_url ? `<iframe class="live-thumb-iframe" data-src="${project.live_url}" title="${project.title} Live Preview" loading="lazy" tabindex="-1"></iframe>` : ''}
             <img 
                 src="${project.media}" 
                 alt="${project.media_alt}" 
@@ -143,7 +143,26 @@ function renderProjects(projects, filter = 'all') {
             ease: "power2.out"
         });
     }
+
+    const gridSection = document.getElementById('grid-view-section');
+    const isGridVisible = !gridSection || gridSection.style.display !== 'none';
+    syncGridIframes(isGridVisible);
 }
+
+function syncGridIframes(shouldLoad) {
+    const gridSection = document.getElementById('grid-view-section');
+    const visible = shouldLoad && (!gridSection || gridSection.style.display !== 'none');
+    document.querySelectorAll('#grid-view-section iframe.live-thumb-iframe[data-src]').forEach(iframe => {
+        if (visible) {
+            if (!iframe.getAttribute('src')) {
+                iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            }
+        } else {
+            iframe.removeAttribute('src');
+        }
+    });
+}
+window.syncGridIframes = syncGridIframes;
 
 async function initProjectDataLoader() {
     const grid = document.querySelector('.project-grid');

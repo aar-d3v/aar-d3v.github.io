@@ -136,6 +136,10 @@
     function openMonitor(projectId = 'sinhra') {
         if (!overlay) return;
 
+        if (typeof window.syncGridIframes === 'function') {
+            window.syncGridIframes(false);
+        }
+
         previousBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
@@ -155,6 +159,14 @@
         overlay.classList.remove('open');
         stopClatterbridgeLoop();
         document.body.style.overflow = previousBodyOverflow;
+
+        // Unload modal iframes on close to prevent background lock collisions
+        overlay.querySelectorAll('iframe.live-site-iframe[data-src]').forEach(iframe => {
+            iframe.removeAttribute('src');
+        });
+        if (typeof window.syncGridIframes === 'function') {
+            window.syncGridIframes(true);
+        }
     }
 
     function selectChannel(projectId) {

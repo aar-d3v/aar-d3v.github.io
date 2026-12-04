@@ -112,7 +112,6 @@
                     </div>
 
                     <div class="hyper-card-media-preview">
-                        ${project.live_url ? `<iframe class="live-thumb-iframe" src="${project.live_url}" title="${project.title} Live Preview" loading="lazy" tabindex="-1"></iframe>` : ''}
                         <img 
                             src="${project.media}" 
                             alt="${project.media_alt}" 
@@ -143,21 +142,6 @@
                         window.openProjectMonitor(project.id);
                     }
                 });
-
-                if (project.live_url) {
-                    const mediaBox = card.querySelector('.hyper-card-media-preview');
-                    if (mediaBox) {
-                        const updateScale = () => {
-                            if (mediaBox.clientWidth > 0) {
-                                mediaBox.style.setProperty('--thumb-scale', (mediaBox.clientWidth / 1440).toFixed(4));
-                            }
-                        };
-                        if (typeof ResizeObserver !== 'undefined') {
-                            new ResizeObserver(updateScale).observe(mediaBox);
-                        }
-                        requestAnimationFrame(updateScale);
-                    }
-                }
 
                 el.appendChild(card);
 
@@ -483,6 +467,7 @@
                 if (btnTunnel) btnTunnel.classList.add('active');
                 if (gridSection) gridSection.style.display = 'none';
                 if (pageMain) pageMain.classList.add('tunnel-mode-header');
+                if (typeof window.syncGridIframes === 'function') window.syncGridIframes(false);
                 startHyperScroll();
                 window.location.hash = 'tunnel';
             } else if (mode === 'monitor') {
@@ -499,6 +484,7 @@
                 if (btnGrid) btnGrid.classList.add('active');
                 if (gridSection) gridSection.style.display = 'block';
                 if (pageMain) pageMain.classList.remove('tunnel-mode-header');
+                if (typeof window.syncGridIframes === 'function') window.syncGridIframes(true);
                 stopHyperScroll();
                 window.location.hash = 'grid';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
