@@ -344,7 +344,7 @@
 
 .hero-display-title {
     font-family: var(--display-font);
-    font-size: clamp(1.45rem, 6.8vw, 8.2rem);
+    font-size: clamp(1.45rem, 5.4vw, 6.4rem);
     font-weight: 700;
     line-height: 0.92;
     text-transform: uppercase;
@@ -377,6 +377,117 @@
 .hero-discipline-sub .divider {
     color: var(--accent);
     font-weight: 400;
+}
+
+/* Operator Bio, Roles & Skills Dossier on Landing Hero */
+.hero-dossier-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: min(92vw, 960px);
+    margin: 0.25rem 0 1.15rem;
+    text-align: left;
+    pointer-events: auto;
+}
+
+.dossier-card {
+    background: rgba(10, 10, 14, 0.82);
+    border: 1px solid var(--ui-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.dossier-label {
+    font-family: var(--telemetry-font);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--accent-secondary);
+    font-weight: 700;
+}
+
+.dossier-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #c8c8d2;
+}
+
+.dossier-text strong {
+    color: var(--text-primary);
+}
+
+.dossier-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    font-family: var(--telemetry-font);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.45rem;
+}
+
+.dossier-roles strong.crimson {
+    color: var(--accent);
+}
+
+.dossier-roles strong.cyan {
+    color: var(--accent-secondary);
+}
+
+.dossier-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.d-tag {
+    font-family: var(--telemetry-font);
+    font-size: 0.62rem;
+    letter-spacing: 1px;
+    padding: 0.24rem 0.5rem;
+    background: #07070a;
+    border: 1px solid var(--ui-border);
+}
+
+.d-tag.gamedev {
+    color: var(--accent);
+    border-color: rgba(255, 51, 102, 0.3);
+}
+
+.d-tag.webdev {
+    color: var(--accent-secondary);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .hero-dossier-grid {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+        margin: 0.15rem 0 0.75rem;
+    }
+
+    .dossier-card {
+        padding: 0.7rem 0.85rem;
+        gap: 0.4rem;
+    }
+
+    .dossier-text {
+        font-size: 0.74rem;
+    }
+
+    .dossier-roles {
+        font-size: 0.6rem;
+    }
+
+    .d-tag {
+        font-size: 0.56rem;
+        padding: 0.2rem 0.42rem;
+    }
 }
 
 .hero-comms-capsule {
