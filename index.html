@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/modules/theme.css?v=3">
 </head>
 
-<body style="overflow: hidden;">
+<body>
 
     <!-- Reticle Corner Crosshairs (+) -->
     <div class="hud-corner tl" aria-hidden="true">+ 53.4084° N</div>
@@ -58,10 +58,14 @@
         </div>
     </nav>
 
-    <!-- 3D Hyper Scroll Infinite World Stage (Primary Landing Section) -->
-    <div class="hyper-viewport at-hero" id="hyper-viewport">
+    <!-- 3D Hyper Scroll Infinite World Stage (On-Demand Interactive Tunnel) -->
+    <div class="hyper-viewport at-hero hidden" id="hyper-viewport">
         <div class="hyper-world" id="hyper-world"></div>
     </div>
+
+    <button id="tunnel-exit-btn" class="btn-brutalist primary tunnel-exit-btn">
+        [ ✕ EXIT 3D TUNNEL ]
+    </button>
 
     <!-- Monumental Portal Hero Section (Open, Cinematic, Non-Boxed) -->
     <section class="monumental-portal-hero" id="portal-hero">
@@ -124,23 +128,82 @@
         </div>
 
         <div class="hero-actions-row">
-            <button id="hero-enter-warp" class="btn-brutalist primary">
-                [ ⚡ ENTER 3D HYPER TUNNEL ]
-            </button>
+            <a href="#featured-work" class="btn-brutalist primary">
+                [ ↓ EXPLORE WORK &amp; BUILDS ]
+            </a>
             <button id="hero-open-monitor" class="btn-brutalist">
                 [ 🖥️ PRO DISPLAY WORKSTATION ]
             </button>
-            <a href="projects.html#grid" class="btn-brutalist">
-                [ 02. EXPLORE DIVISIONS → ]
-            </a>
+            <button id="hero-enter-warp" class="btn-brutalist">
+                [ ⚡ 3D HYPER TUNNEL ]
+            </button>
         </div>
 
         <div class="hero-scroll-cue">
             <span class="cue-arrow">↓</span>
-            <span>SCROLL, DRAG, OR USE ARROW KEYS TO DIVE INTO 3D WARP</span>
+            <span>SCROLL DOWN TO EXPLORE GAME DEV &amp; WEB DEV PROJECTS</span>
             <span class="cue-arrow">↓</span>
         </div>
     </section>
+
+    <!-- Scrollable Portfolio Showcase (Game Dev & Full-Stack Web Dev) -->
+    <main id="home-portfolio-sections" class="page-container home-showcase-container">
+        <section id="featured-work" class="division-section" aria-label="Game Development Projects">
+            <div class="division-header">
+                <div>
+                    <span class="eyebrow crimson">// DIVISION 01 // REAL-TIME 3D &amp; VIRTUAL PRODUCTION</span>
+                    <h2 class="section-header" data-value="GAME DEVELOPMENT">GAME DEVELOPMENT</h2>
+                </div>
+                <span class="division-badge">GAME DEV // 4 BUILDS</span>
+            </div>
+            <div id="gamedev-grid" class="project-grid"></div>
+        </section>
+
+        <section class="division-section" aria-label="Full-Stack Web Development Projects">
+            <div class="division-header">
+                <div>
+                    <span class="eyebrow cyan">// DIVISION 02 // COMMERCIAL &amp; LUXURY SYSTEMS</span>
+                    <h2 class="section-header" data-value="FULL-STACK WEB">FULL-STACK WEB</h2>
+                </div>
+                <span class="division-badge cyan">WEB DEV // 2 LIVE PLATFORMS</span>
+            </div>
+            <div id="webdev-grid" class="project-grid"></div>
+        </section>
+
+        <section class="division-section" aria-label="Architecture and Direct Comms">
+            <div class="terminal-grid">
+                <div class="sys-log">
+                    <p class="log-date">SYSTEM ARCHITECTURE // CAPABILITIES</p>
+                    <h2 class="log-title">Game Dev &amp; Full-Stack Web Developer</h2>
+                    <p class="log-desc" style="margin-bottom: 1.25rem;">
+                        Bridging 1:1 clinical Virtual Production and real-time 3D worldbuilding with sub-250ms React, Node.js, and headless commerce platforms.
+                    </p>
+                    <a href="about.html" class="btn-brutalist primary">
+                        [ 03. VIEW FULL CV &amp; TIMELINE → ]
+                    </a>
+                </div>
+
+                <div class="sys-log" style="border-left-color: var(--accent-secondary);">
+                    <p class="log-date">SIGNAL // OPEN FOR 2026</p>
+                    <h2 class="log-title">Direct Comms</h2>
+                    <p class="log-desc" style="margin-bottom: 1.25rem;">
+                        Available for game development, full-stack web builds, and technical roles in Liverpool &amp; remote.
+                    </p>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn-brutalist primary" data-copy-value="hello@ahamedalrashadhi.dev">
+                            [ COPY EMAIL ]
+                        </button>
+                        <a href="mailto:hello@ahamedalrashadhi.dev?subject=Portfolio%20Inquiry" class="btn-brutalist">
+                            [ SEND EMAIL ↗ ]
+                        </a>
+                        <a href="https://github.com/aar-d3v" target="_blank" rel="noopener noreferrer" class="btn-brutalist">
+                            GITHUB // AAR-D3V ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Unified Telemetry Dock (Clean, Single Footer Bar — Zero Overlaps) -->
     <footer class="unified-telemetry-dock">
@@ -162,12 +225,6 @@
             <span style="color: var(--ui-border);">|</span>
             <span>FPS: <strong id="fps-readout">60</strong></span>
             <button id="dock-autopilot-btn" class="dock-btn">[ ⚡ CRUISE: OFF ]</button>
-        </div>
-
-        <div class="dock-col-right">
-            <button id="dock-monitor-btn" class="dock-btn">[ 🖥️ PRO DISPLAY ]</button>
-            <a href="projects.html#grid" class="dock-btn primary">[ 02. DIVISIONS GRID → ]</a>
-            <a href="about.html" class="dock-btn">[ 03. SPECS ]</a>
         </div>
     </footer>
 

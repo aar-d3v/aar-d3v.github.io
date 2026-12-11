@@ -169,7 +169,7 @@ function renderProjects(projects, filter = 'all') {
 function syncGridIframes(shouldLoad) {
     const gridSection = document.getElementById('grid-view-section');
     const visible = shouldLoad && (!gridSection || gridSection.style.display !== 'none');
-    document.querySelectorAll('#grid-view-section iframe.live-thumb-iframe[data-src]').forEach(iframe => {
+    document.querySelectorAll('.project-grid iframe.live-thumb-iframe[data-src]').forEach(iframe => {
         if (visible) {
             if (!iframe.getAttribute('src')) {
                 iframe.setAttribute('src', iframe.getAttribute('data-src'));

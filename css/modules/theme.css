@@ -279,7 +279,7 @@ html {
 @media (max-width: 768px) {
   .theme-hud-rail {
     top: auto;
-    bottom: 14px;
+    bottom: calc(var(--dock-height, 54px) + 12px);
     right: 12px;
     transform: none;
     flex-direction: row;

@@ -290,27 +290,46 @@
    MONUMENTAL PORTAL HERO SECTION (OPEN, SAFE-CENTERED, RESPONSIVE)
    =================================================================== */
 .monumental-portal-hero {
-    position: fixed;
-    top: var(--nav-height);
-    bottom: var(--dock-height);
-    left: 0;
-    right: 0;
+    position: relative;
+    min-height: calc(100dvh - var(--nav-height) - var(--dock-height));
+    margin-top: var(--nav-height);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: safe center;
+    justify-content: center;
     z-index: 15;
-    pointer-events: none;
-    padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem);
+    pointer-events: auto;
+    padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 4vw, 3rem);
     text-align: center;
-    overflow-y: auto;
     transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.monumental-portal-hero.tunnel-active {
-    opacity: 0;
-    transform: scale(1.12) translateY(-25px);
-    pointer-events: none !important;
+.monumental-portal-hero.tunnel-active,
+.home-showcase-container.tunnel-active {
+    display: none !important;
+}
+
+.home-showcase-container {
+    position: relative;
+    z-index: 15;
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: calc(var(--dock-height) + 4.5rem);
+}
+
+.home-showcase-container .division-section {
+    scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+
+.tunnel-exit-btn {
+    position: fixed;
+    top: calc(var(--nav-height) + 1rem);
+    left: clamp(1rem, 2.5vw, 2rem);
+    z-index: 60;
+    display: none;
+}
+
+.tunnel-exit-btn.visible {
+    display: inline-flex;
 }
 
 .hero-callsign-badge {
@@ -639,6 +658,11 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.65rem 1rem;
+}
+
+body:not(.tunnel-hud-active) .dock-col-center,
+body:not(.tunnel-hud-active) .dock-fov-wrap {
+    display: none;
 }
 
 .dock-col-left strong,

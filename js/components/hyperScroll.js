@@ -323,6 +323,7 @@
         if (!viewport || !world) return;
         isActive = true;
         viewport.classList.remove('hidden');
+        document.body.classList.add('tunnel-hud-active');
 
         cancelAnimationFrame(animationFrameId);
         animationFrameId = requestAnimationFrame(renderLoop);
@@ -333,6 +334,7 @@
         state.isAutopilot = false;
         updateAutopilotUI(false);
         if (viewport) viewport.classList.add('hidden');
+        document.body.classList.remove('tunnel-hud-active');
 
         cancelAnimationFrame(animationFrameId);
     }
@@ -430,12 +432,51 @@
             }
         });
 
+        const homeSections = document.getElementById('home-portfolio-sections');
+        const tunnelExitBtn = document.getElementById('tunnel-exit-btn');
+
+        function enterHomeTunnel() {
+            if (!viewport) return;
+            document.body.style.overflow = 'hidden';
+            viewport.classList.remove('at-hero');
+            if (portalHero) portalHero.classList.add('tunnel-active');
+            if (homeSections) homeSections.classList.add('tunnel-active');
+            if (tunnelExitBtn) tunnelExitBtn.classList.add('visible');
+            if (typeof window.syncGridIframes === 'function') window.syncGridIframes(false);
+            startHyperScroll();
+            state.targetSpeed += 4.5;
+        }
+
+        function exitHomeTunnel() {
+            stopHyperScroll();
+            document.body.style.overflow = '';
+            if (viewport) viewport.classList.add('at-hero');
+            if (portalHero) portalHero.classList.remove('tunnel-active');
+            if (homeSections) homeSections.classList.remove('tunnel-active');
+            if (tunnelExitBtn) tunnelExitBtn.classList.remove('visible');
+            if (typeof window.syncGridIframes === 'function') window.syncGridIframes(true);
+        }
+
         const heroEnterBtn = document.getElementById('hero-enter-warp');
         if (heroEnterBtn) {
             heroEnterBtn.addEventListener('click', () => {
-                state.targetSpeed += 5.0;
+                enterHomeTunnel();
             });
         }
+
+        if (tunnelExitBtn) {
+            tunnelExitBtn.addEventListener('click', () => {
+                exitHomeTunnel();
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Escape' && isActive && !document.getElementById('btn-tunnel-view')) {
+                const modal = document.getElementById('monitor-modal-overlay');
+                if (modal && modal.classList.contains('open')) return;
+                exitHomeTunnel();
+            }
+        });
 
         const heroMonitorBtn = document.getElementById('hero-open-monitor');
         if (heroMonitorBtn) {
@@ -513,9 +554,8 @@
         } else {
             if (btnTunnel) {
                 setMode('tunnel');
-            } else {
-                startHyperScroll();
             }
+            // On index.html, keep normal scrollable portfolio active until user enters 3D tunnel
         }
     }
 
