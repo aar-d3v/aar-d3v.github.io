@@ -228,7 +228,7 @@
         if (state.scroll < 0) state.scroll = 0;
         if (state.scroll > CONFIG.loopSize * 1000) state.scroll = 0;
 
-        if (portalHero) {
+        if (portalHero && !document.body.classList.contains('tunnel-hud-active')) {
             if (state.scroll > 30) {
                 portalHero.classList.add('tunnel-active');
                 if (viewport) viewport.classList.remove('at-hero');
@@ -443,8 +443,9 @@
             if (homeSections) homeSections.classList.add('tunnel-active');
             if (tunnelExitBtn) tunnelExitBtn.classList.add('visible');
             if (typeof window.syncGridIframes === 'function') window.syncGridIframes(false);
+            state.scroll = Math.max(state.scroll, 180);
+            state.targetSpeed = 3.5;
             startHyperScroll();
-            state.targetSpeed += 4.5;
         }
 
         function exitHomeTunnel() {
