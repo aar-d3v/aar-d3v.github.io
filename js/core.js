@@ -266,15 +266,6 @@ function initGSAPEntry() {
             ease: "expo.out"
         }, "-=0.35");
     }
-
-    if (document.querySelector('.hero-actions-row')) {
-        tl.from('.hero-actions-row .btn-brutalist', {
-            y: 16,
-            opacity: 0,
-            stagger: 0.08,
-            duration: 0.45
-        }, "-=0.3");
-    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

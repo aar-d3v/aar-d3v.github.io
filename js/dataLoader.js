@@ -54,7 +54,7 @@ function createProjectNode(project) {
         </div>
 
         <div class="node-media-container">
-            ${project.live_url ? `<iframe class="live-thumb-iframe" data-src="${project.live_url}" title="${project.title} Live Preview" loading="lazy" tabindex="-1"></iframe>` : ''}
+            ${project.live_url && project.id !== 'sinhra' ? `<iframe class="live-thumb-iframe" data-src="${project.live_url}" title="${project.title} Live Preview" loading="lazy" tabindex="-1"></iframe>` : ''}
             <img 
                 src="${project.media}" 
                 alt="${project.media_alt}" 

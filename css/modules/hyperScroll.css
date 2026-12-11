@@ -316,8 +316,14 @@
     padding-bottom: calc(var(--dock-height) + 4.5rem);
 }
 
-.home-showcase-container .division-section {
+.home-showcase-container .division-block {
     scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+}
+
+@media (min-width: 900px) {
+    .home-showcase-container .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .tunnel-exit-btn {
