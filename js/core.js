@@ -90,10 +90,10 @@ function initSpatialMeshCanvas() {
             }
         }
 
-        draw() {
+        draw(nodeColor) {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 51, 102, 0.65)';
+            ctx.fillStyle = nodeColor;
             ctx.fill();
         }
     }
@@ -120,12 +120,24 @@ function initSpatialMeshCanvas() {
         mouse.active = false;
     });
 
+    function getMeshPalette() {
+        const mood = document.documentElement.dataset.mood;
+        if (mood === 'light') {
+            return { node: 'rgba(217, 30, 78, 0.72)', lineRgb: '15, 20, 35', lineAlpha: 0.14 };
+        }
+        if (mood === 'sunset') {
+            return { node: 'rgba(255, 107, 74, 0.72)', lineRgb: '255, 184, 77', lineAlpha: 0.18 };
+        }
+        return { node: 'rgba(255, 51, 102, 0.65)', lineRgb: '255, 255, 255', lineAlpha: 0.16 };
+    }
+
     function animate() {
         ctx.clearRect(0, 0, width, height);
+        const palette = getMeshPalette();
 
         for (let i = 0; i < nodes.length; i++) {
             nodes[i].update();
-            nodes[i].draw();
+            nodes[i].draw(palette.node);
         }
 
         const maxConnectionDist = Math.max(120, Math.min(width * 0.11, 260));
@@ -136,9 +148,9 @@ function initSpatialMeshCanvas() {
                 const dist = Math.sqrt(dx * dx + dy * dy);
 
                 if (dist < maxConnectionDist) {
-                    const alpha = (1 - dist / maxConnectionDist) * 0.16;
+                    const alpha = (1 - dist / maxConnectionDist) * palette.lineAlpha;
                     ctx.beginPath();
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.strokeStyle = `rgba(${palette.lineRgb}, ${alpha})`;
                     ctx.lineWidth = width >= 2560 ? 1 : 0.65;
                     ctx.moveTo(nodes[i].x, nodes[i].y);
                     ctx.lineTo(nodes[j].x, nodes[j].y);

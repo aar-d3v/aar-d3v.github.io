@@ -232,7 +232,7 @@
 .node-media-container {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #08080a;
+    background: var(--surface-recessed);
     border: 1px solid var(--ui-border);
     position: relative;
     overflow: hidden;
@@ -270,11 +270,11 @@
     align-items: center;
     justify-content: center;
     background: repeating-linear-gradient(45deg,
-            #0b0b0e,
-            #0b0b0e 10px,
-            #070709 10px,
-            #070709 20px);
-    border: 1px dashed rgba(255, 255, 255, 0.1);
+            var(--surface-elevated),
+            var(--surface-elevated) 10px,
+            var(--surface-recessed) 10px,
+            var(--surface-recessed) 20px);
+    border: 1px dashed var(--ui-border);
     color: var(--text-muted);
     font-family: var(--telemetry-font);
     font-size: 0.72rem;

@@ -10,7 +10,7 @@
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background: rgba(4, 4, 6, 0.9);
+    background: color-mix(in srgb, var(--bg-deep) 92%, transparent);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     z-index: 2000;
@@ -35,12 +35,10 @@
     max-width: min(94vw, 1800px);
     height: 92vh;
     height: 92dvh;
-    background: #09090d;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--ui-border);
     border-radius: 14px;
-    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.9),
-        0 0 50px rgba(255, 51, 102, 0.12),
-        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    box-shadow: var(--shadow-elevated, 0 30px 100px rgba(0, 0, 0, 0.9)), inset 0 1px 1px var(--ui-border);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -72,7 +70,7 @@
    Display Top Telemetry Header & Browser Chrome
    ------------------------------------------------------------- */
 .display-header-bar {
-    background: #0e0e14;
+    background: var(--surface-elevated);
     border-bottom: 1px solid var(--ui-border);
     padding: 0.7rem 1.15rem;
     display: flex;
@@ -122,7 +120,7 @@
 }
 
 .mode-btn {
-    background: #14141c;
+    background: var(--surface-elevated);
     border: 1px solid var(--ui-border);
     color: var(--text-muted);
     font-family: var(--telemetry-font);
@@ -163,12 +161,12 @@
 
 .btn-close-display:hover {
     background: var(--accent);
-    color: #050505;
+    color: var(--bg-deep);
 }
 
 /* Secondary URL & Protocol Status Strip */
 .display-url-bar {
-    background: #08080b;
+    background: var(--surface-recessed);
     border-bottom: 1px solid var(--ui-border);
     padding: 0.5rem 1.15rem;
     display: flex;
@@ -225,7 +223,7 @@
     overflow-y: auto !important;
     overflow-x: hidden;
     position: relative;
-    background: #050507;
+    background: var(--surface-recessed);
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     display: flex;
@@ -237,11 +235,11 @@
 }
 
 .display-viewport-canvas-area::-webkit-scrollbar-track {
-    background: #09090d;
+    background: var(--bg-panel-solid);
 }
 
 .display-viewport-canvas-area::-webkit-scrollbar-thumb {
-    background: #252530;
+    background: var(--ui-border-strong);
     border-radius: 3px;
 }
 
@@ -301,7 +299,7 @@
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
     padding: 0.55rem 1.15rem;
-    background: #0b0b10;
+    background: var(--surface-recessed);
     border-bottom: 1px solid var(--ui-border);
     font-family: var(--telemetry-font);
     font-size: 0.68rem;
@@ -326,7 +324,7 @@
 
 .live-site-external-btn:hover {
     background: var(--accent);
-    color: #050505;
+    color: var(--bg-deep);
 }
 
 .live-site-iframe {
@@ -342,7 +340,7 @@
     display: flex;
     flex-direction: column;
     gap: clamp(1.25rem, 2.5vw, 2.5rem);
-    color: #f0f0f0;
+    color: var(--text-primary);
 }
 
 .sinhra-store-nav {
@@ -351,7 +349,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--ui-border);
     padding-bottom: 1rem;
 }
 
@@ -375,12 +373,12 @@
 
 .sinhra-cart-btn:hover {
     background: var(--accent);
-    color: #050505;
+    color: var(--bg-deep);
 }
 
 .sinhra-billboard {
-    background: #0d0d12;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-elevated);
+    border: 1px solid var(--ui-border);
     padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
     border-radius: 4px;
     display: flex;
@@ -409,8 +407,8 @@
 }
 
 .sinhra-card-item {
-    background: #0c0c11;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-elevated);
+    border: 1px solid var(--ui-border);
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -426,8 +424,8 @@
 .sinhra-card-media {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #14141a;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--surface-tag);
+    border: 1px solid var(--ui-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -456,7 +454,7 @@
     padding: 0.6rem;
     background: transparent;
     border: 1px solid var(--ui-border);
-    color: #fff;
+    color: var(--text-primary);
     cursor: pointer;
     text-transform: uppercase;
     transition: all 0.2s;
@@ -464,8 +462,8 @@
 }
 
 .sinhra-add-btn:hover {
-    background: #fff;
-    color: #000;
+    background: var(--text-primary);
+    color: var(--bg-deep);
 }
 
 /* 2. AHANZO DIGITAL COMMERCIAL SYSTEMS PREVIEW */
@@ -482,7 +480,7 @@
 }
 
 .ahanzo-metric-box {
-    background: #0d0d12;
+    background: var(--surface-elevated);
     border: 1px solid var(--ui-border);
     padding: 1.25rem;
     border-left: 3px solid var(--accent-secondary);
@@ -504,7 +502,7 @@
 }
 
 .ahanzo-console-box {
-    background: #09090d;
+    background: var(--bg-panel-solid);
     border: 1px solid var(--ui-border);
     padding: 1.25rem;
     font-family: var(--telemetry-font);
@@ -523,7 +521,7 @@
 .vp-interactive-stage-container {
     width: 100%;
     height: clamp(240px, 42dvh, 520px);
-    background: #030305;
+    background: var(--bg-deep);
     border: 1px solid var(--accent);
     box-shadow: 0 0 30px var(--accent-glow);
     position: relative;
@@ -543,7 +541,7 @@
     left: 0.75rem;
     right: 0.75rem;
     max-width: fit-content;
-    background: rgba(8, 8, 12, 0.88);
+    background: var(--bg-panel);
     border: 1px solid var(--ui-border);
     padding: 0.6rem 0.9rem;
     font-family: var(--telemetry-font);
@@ -575,7 +573,7 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     max-height: 58dvh;
-    background: #030305;
+    background: var(--bg-deep);
     border: 1px solid var(--accent);
     box-shadow: 0 0 28px var(--accent-glow);
     border-radius: 4px;
@@ -599,7 +597,7 @@
     left: 0;
     right: 0;
     padding: 0.65rem 1rem;
-    background: linear-gradient(to top, rgba(5, 5, 8, 0.92), transparent);
+    background: linear-gradient(to top, var(--bg-panel-solid), transparent);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -616,7 +614,7 @@
 }
 
 .remnants-nav-btn {
-    background: rgba(10, 10, 14, 0.85);
+    background: var(--bg-panel);
     border: 1px solid var(--ui-border);
     color: var(--text-primary);
     font-family: var(--telemetry-font);
@@ -640,7 +638,7 @@
 .remnants-thumb-btn {
     padding: 0;
     border: 1px solid var(--ui-border);
-    background: #08080c;
+    background: var(--surface-recessed);
     aspect-ratio: 16 / 9;
     overflow: hidden;
     cursor: pointer;
@@ -670,7 +668,7 @@
    Technical Spec Sheet Drawer inside Display
    ------------------------------------------------------------- */
 .display-specs-drawer {
-    background: #09090d;
+    background: var(--bg-panel-solid);
     border-top: 1px solid var(--ui-border);
     padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2.5rem);
     margin-top: 2rem;
@@ -684,7 +682,7 @@
 }
 
 .spec-data-cell {
-    background: #0e0e14;
+    background: var(--surface-elevated);
     border: 1px solid var(--ui-border);
     padding: 1.15rem;
 }

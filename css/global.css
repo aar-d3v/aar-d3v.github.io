@@ -287,7 +287,7 @@ nav.master-hud {
     text-transform: uppercase;
     text-decoration: none;
     padding: 0.8rem 1.45rem;
-    background: rgba(10, 10, 14, 0.75);
+    background: var(--bg-panel);
     color: var(--text-primary);
     border: 1px solid var(--ui-border);
     cursor: pointer;
@@ -307,13 +307,14 @@ nav.master-hud {
 
 .btn-brutalist.primary {
     background: var(--accent);
-    color: #050505;
+    color: var(--bg-deep);
     border-color: var(--accent);
 }
 
 .btn-brutalist.primary:hover {
-    background: #ff4d7a;
-    color: #000;
+    background: var(--accent);
+    color: var(--bg-deep);
+    filter: brightness(1.1);
     box-shadow: 0 0 24px var(--accent);
 }
 
@@ -402,7 +403,7 @@ nav.master-hud {
         width: 100%;
         justify-content: space-between;
         gap: 0.35rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        border-top: 1px solid var(--ui-border);
         padding-top: 0.35rem;
     }
 

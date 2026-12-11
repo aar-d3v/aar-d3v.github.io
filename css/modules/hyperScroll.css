@@ -62,7 +62,7 @@
     justify-content: space-between;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 30px 70px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 0 0 1px var(--ui-border), var(--shadow-elevated, 0 30px 70px rgba(0, 0, 0, 0.85));
     transform: translate(-50%, -50%);
     cursor: pointer;
     transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
@@ -71,7 +71,7 @@
 
 .hyper-card:hover {
     border-color: var(--accent);
-    background: rgba(16, 16, 22, 0.96);
+    background: var(--surface-elevated, rgba(16, 16, 22, 0.96));
     box-shadow: 0 0 40px var(--accent-glow);
     z-index: 50;
 }
@@ -138,7 +138,7 @@
 .hyper-card-media-preview {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #08080a;
+    background: var(--surface-recessed);
     border: 1px solid var(--ui-border);
     overflow: hidden;
     margin-bottom: 0.8rem;
@@ -176,10 +176,10 @@
     align-items: center;
     justify-content: center;
     background: repeating-linear-gradient(45deg,
-            #0b0b0e,
-            #0b0b0e 8px,
-            #070709 8px,
-            #070709 16px);
+            var(--surface-elevated),
+            var(--surface-elevated) 8px,
+            var(--surface-recessed) 8px,
+            var(--surface-recessed) 16px);
     color: var(--text-muted);
     font-family: var(--telemetry-font);
     font-size: 0.68rem;
@@ -237,14 +237,14 @@
     letter-spacing: 1.4px;
     background: rgba(255, 51, 102, 0.1);
     border: 1px solid var(--accent);
-    color: #fff;
+    color: var(--text-primary);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .hyper-card-cta:hover {
     background: var(--accent);
-    color: #000;
+    color: var(--bg-deep);
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
@@ -266,7 +266,7 @@
     font-size: clamp(2.2rem, 10vw, 13rem);
     font-weight: 700;
     color: transparent;
-    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.18);
+    -webkit-text-stroke: 2px var(--ui-border-strong, rgba(255, 255, 255, 0.18));
     text-transform: uppercase;
     white-space: nowrap;
     transform: translate(-50%, -50%);
@@ -281,7 +281,7 @@
     position: absolute;
     width: 2px;
     height: 2px;
-    background: #ffffff;
+    background: var(--text-primary);
     transform: translate(-50%, -50%);
     border-radius: 1px;
 }
@@ -427,7 +427,7 @@
     font-family: var(--telemetry-font);
     font-size: 0.66rem;
     color: var(--text-muted);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--ui-border);
     padding-top: 0.45rem;
 }
 
@@ -545,7 +545,7 @@
     font-family: var(--telemetry-font);
     font-size: 0.68rem;
     letter-spacing: 1.8px;
-    color: #8e8e98;
+    color: var(--text-muted);
     margin-top: 1.5rem;
     text-transform: uppercase;
     animation: pulsePrompt 2.2s infinite ease-in-out;
@@ -678,7 +678,7 @@
 
 .dock-btn.active {
     background: var(--accent);
-    color: #000;
+    color: var(--bg-deep);
     box-shadow: 0 0 12px var(--accent-glow);
 }
 
