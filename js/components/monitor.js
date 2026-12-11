@@ -99,7 +99,11 @@
                 const cos = Math.cos(vpRot);
                 const sin = Math.sin(vpRot);
 
-                vpCtx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                const isLight = document.documentElement.dataset.mood === 'light';
+                const primaryHex = isLight ? '#D91E4E' : '#FF3366';
+                const secondaryHex = isLight ? '#0077AA' : '#00D4FF';
+
+                vpCtx.strokeStyle = isLight ? 'rgba(15, 20, 35, 0.18)' : 'rgba(255, 255, 255, 0.12)';
                 vpCtx.lineWidth = 1;
                 for (let i = -5; i <= 5; i++) {
                     vpCtx.beginPath();
@@ -111,24 +115,24 @@
                 const safeX = 70 * cos;
                 const safeY = 20 + 25 * sin;
 
-                vpCtx.fillStyle = 'rgba(255, 51, 102, 0.2)';
-                vpCtx.strokeStyle = '#FF3366';
+                vpCtx.fillStyle = isLight ? 'rgba(217, 30, 78, 0.18)' : 'rgba(255, 51, 102, 0.2)';
+                vpCtx.strokeStyle = primaryHex;
                 vpCtx.lineWidth = 1.5;
                 vpCtx.beginPath();
                 vpCtx.rect(safeX - 40, safeY - 30, 80, 60);
                 vpCtx.fill();
                 vpCtx.stroke();
 
-                vpCtx.fillStyle = '#FF3366';
+                vpCtx.fillStyle = primaryHex;
                 vpCtx.font = '10px JetBrains Mono, monospace';
                 vpCtx.fillText('LEAD SAFE [85CM / 110CM]', safeX - 65, safeY - 38);
 
-                vpCtx.strokeStyle = '#00D4FF';
+                vpCtx.strokeStyle = secondaryHex;
                 vpCtx.beginPath();
                 vpCtx.moveTo(-100, 75);
                 vpCtx.lineTo(safeX, safeY);
                 vpCtx.stroke();
-                vpCtx.fillStyle = '#00D4FF';
+                vpCtx.fillStyle = secondaryHex;
                 vpCtx.fillText('ICVFX TRACKER // ALIGNED', -110, 95);
 
                 vpCtx.restore();

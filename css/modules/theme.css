@@ -153,7 +153,7 @@ html {
 }
 
 .theme-rail-tag {
-  font-family: var(--font-mono);
+  font-family: var(--telemetry-font);
   font-size: 0.56rem;
   letter-spacing: 0.14em;
   color: var(--text-muted);
@@ -218,7 +218,7 @@ html {
   background: var(--bg-panel-solid);
   border: 1px solid var(--ui-border-strong);
   color: var(--text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--telemetry-font);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

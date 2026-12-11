@@ -287,9 +287,9 @@ nav.master-hud {
     text-transform: uppercase;
     text-decoration: none;
     padding: 0.8rem 1.45rem;
-    background: var(--bg-panel);
+    background: var(--surface-elevated, var(--bg-panel));
     color: var(--text-primary);
-    border: 1px solid var(--ui-border);
+    border: 1px solid var(--ui-border-strong, var(--ui-border));
     cursor: pointer;
     position: relative;
     transition: all var(--timing-snap) var(--ease-precision);

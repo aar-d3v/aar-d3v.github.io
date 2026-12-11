@@ -194,7 +194,6 @@
         box-shadow var(--timing-fast) var(--ease-precision);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     cursor: pointer;
     position: relative;
 }
