@@ -1,0 +1,309 @@
+/* ===================================================================
+   THEME.CSS // 3-STOP SPATIAL THEME ENGINE (DARK / SUNSET / LIGHT)
+   Smooth @property color transitions + compact HUD 3-stop animated knob
+   =================================================================== */
+
+@property --bg-deep      { syntax: "<color>"; inherits: true; initial-value: #050505; }
+@property --bg-panel     { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 14, 0.86); }
+@property --text-primary { syntax: "<color>"; inherits: true; initial-value: #F0F0F0; }
+@property --text-muted   { syntax: "<color>"; inherits: true; initial-value: #787882; }
+@property --t1           { syntax: "<color>"; inherits: true; initial-value: #14141c; }
+@property --t2           { syntax: "<color>"; inherits: true; initial-value: #24182c; }
+@property --t3           { syntax: "<color>"; inherits: true; initial-value: #3a1930; }
+@property --stop-clr     { syntax: "<color>"; inherits: true; initial-value: #BEADD6; }
+@property --knob-clr     { syntax: "<color>"; inherits: true; initial-value: #0d0d12; }
+@property --glyph-clr    { syntax: "<color>"; inherits: true; initial-value: #00D4FF; }
+@property --rim-clr      { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.22); }
+
+:root {
+    --theme-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --theme-settle: cubic-bezier(0.16, 1, 0.3, 1);
+    --theme-dur: 650ms;
+
+    /* Default: Dark Spatial Brutalism */
+    --t1: #14141c;
+    --t2: #24182c;
+    --t3: #3a1930;
+    --stop-clr: #BEADD6;
+    --knob-clr: #0d0d12;
+    --glyph-clr: #00D4FF;
+    --rim-clr: rgba(255, 255, 255, 0.22);
+    --surface-card: rgba(10, 10, 14, 0.88);
+    --surface-tag: #07070a;
+    --text-body: #c4c4cc;
+
+    color-scheme: dark;
+    transition:
+        --bg-deep var(--theme-dur) var(--theme-ease),
+        --bg-panel var(--theme-dur) var(--theme-ease),
+        --text-primary var(--theme-dur) var(--theme-ease),
+        --text-muted var(--theme-dur) var(--theme-ease),
+        --t1 var(--theme-dur) var(--theme-ease),
+        --t2 var(--theme-dur) var(--theme-ease),
+        --t3 var(--theme-dur) var(--theme-ease),
+        --stop-clr var(--theme-dur) var(--theme-ease),
+        --knob-clr var(--theme-dur) var(--theme-ease),
+        --glyph-clr var(--theme-dur) var(--theme-ease),
+        --rim-clr var(--theme-dur) var(--theme-ease);
+}
+
+/* Sunset Mode: Deep plum twilight with warm amber-rose glow */
+:root[data-mood="sunset"] {
+    --bg-deep: #1b1524;
+    --bg-panel: rgba(34, 24, 46, 0.86);
+    --bg-panel-solid: #241a32;
+    --text-primary: #FFF4EC;
+    --text-secondary: #EAD6CB;
+    --text-muted: #B69CAE;
+    --text-body: #E6D2C7;
+    --accent: #FF5E7E;
+    --accent-secondary: #FFB36B;
+    --ui-border: rgba(255, 224, 194, 0.18);
+    --surface-card: rgba(36, 25, 48, 0.88);
+    --surface-tag: rgba(22, 14, 30, 0.85);
+
+    --t1: #483864;
+    --t2: #9E4F6E;
+    --t3: #E2A06E;
+    --stop-clr: #FFF4EC;
+    --knob-clr: #241a32;
+    --glyph-clr: #E2A06E;
+    --rim-clr: rgba(226, 193, 132, 0.55);
+    color-scheme: dark;
+}
+
+/* Light Mode: Clean architectural alabaster with crisp ink contrast */
+:root[data-mood="light"] {
+    --bg-deep: #F3F3F7;
+    --bg-panel: rgba(255, 255, 255, 0.88);
+    --bg-panel-solid: #FFFFFF;
+    --text-primary: #111118;
+    --text-secondary: #383844;
+    --text-muted: #60606E;
+    --text-body: #3A3A46;
+    --accent: #E01E52;
+    --accent-glow: rgba(224, 30, 82, 0.2);
+    --accent-secondary: #0077AA;
+    --accent-secondary-glow: rgba(0, 119, 170, 0.18);
+    --ui-border: rgba(17, 17, 24, 0.14);
+    --surface-card: rgba(255, 255, 255, 0.92);
+    --surface-tag: #EAEAEF;
+
+    --t1: #EAE4F5;
+    --t2: #D8CBF2;
+    --t3: #C0ABEC;
+    --stop-clr: #5B4982;
+    --knob-clr: #FFFFFF;
+    --glyph-clr: #5B4982;
+    --rim-clr: rgba(91, 73, 130, 0.35);
+    color-scheme: light;
+}
+
+:root[data-mood="light"] .grid-overlay {
+    opacity: 0.5;
+}
+
+:root[data-mood="light"] .scanline-overlay {
+    opacity: 0.06;
+}
+
+:root[data-mood="light"] .hyper-big-text {
+    -webkit-text-stroke: 2px rgba(17, 17, 24, 0.16);
+    mix-blend-mode: normal;
+}
+
+:root[data-mood="light"] .hyper-star {
+    background: #111118;
+}
+
+:root[data-mood="light"] .btn-brutalist.primary {
+    color: #ffffff;
+}
+
+:root.is-instant,
+:root.is-instant * {
+    transition: none !important;
+}
+
+/* -------------------------------------------------------------
+   Compact HUD 3-Stop Theme Toggle
+   ------------------------------------------------------------- */
+.theme-toggle {
+    --w: 96px;
+    --h: 32px;
+    --pad: 3px;
+    --knob-size: calc(var(--h) - var(--pad) * 2);
+    --travel: calc((var(--w) - var(--pad) * 2 - var(--knob-size)) / 2);
+    --i: 2;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    width: var(--w);
+    height: var(--h);
+    padding: var(--pad);
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--t1) 0%, var(--t2) 55%, var(--t3) 100%);
+    box-shadow: inset 0 0 0 1px var(--rim-clr);
+    flex-shrink: 0;
+}
+
+.theme-toggle__stop {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: var(--knob-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--stop-clr);
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 250ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle__stop:hover {
+    opacity: 1;
+}
+
+.theme-toggle__stop[aria-checked="true"] {
+    opacity: 0;
+}
+
+.theme-toggle__stop svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 500ms var(--theme-settle);
+}
+
+.theme-toggle__stop[data-mood="light"]:hover svg  { transform: rotate(45deg) scale(1.1); }
+.theme-toggle__stop[data-mood="dark"]:hover svg   { transform: rotate(-18deg) scale(1.1); }
+.theme-toggle__stop[data-mood="sunset"]:hover svg { transform: translateY(-1.5px) scale(1.1); }
+
+.theme-toggle__knob {
+    position: absolute;
+    z-index: 2;
+    top: var(--pad);
+    left: var(--pad);
+    width: var(--knob-size);
+    height: var(--knob-size);
+    pointer-events: none;
+    transform: translateX(calc(var(--i) * var(--travel)));
+    transition: transform 600ms var(--theme-ease);
+}
+
+.theme-toggle__face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--knob-clr);
+    color: var(--glyph-clr);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--rim-clr);
+}
+
+/* Animated SVG Glyphs inside Knob */
+.theme-glyph {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.5);
+    transition: opacity 320ms ease, transform 700ms var(--theme-settle);
+}
+
+.ray, .sun-core, .moon-body, .star, .sunset-glow, .sunset-sun, .sunset-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+:root[data-mood="light"] .theme-glyph--sun,
+:root[data-mood="dark"] .theme-glyph--moon,
+:root[data-mood="sunset"] .theme-glyph--sunset {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    transition-delay: 140ms;
+}
+
+.ray {
+    stroke: #E2A06E;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transform-origin: center bottom;
+}
+
+.sun-rays {
+    transform-origin: 24px 24px;
+    transform-box: view-box;
+}
+
+:root[data-mood="light"] .ray {
+    animation: ray-in 520ms var(--theme-settle) calc(220ms + var(--n) * 45ms) backwards;
+}
+:root[data-mood="light"] .sun-rays { animation: theme-spin 24s linear 900ms infinite; }
+:root[data-mood="light"] .sun-core { animation: core-in 650ms var(--theme-settle) 140ms backwards; }
+
+.star { fill: #F6F6F4; opacity: 0; }
+:root[data-mood="dark"] .star {
+    animation:
+        star-in 500ms var(--theme-settle) calc(380ms + var(--d) * 110ms) forwards,
+        twinkle 2.6s ease-in-out calc(1000ms + var(--d) * 350ms) infinite;
+}
+:root[data-mood="dark"] .moon-body { animation: moon-in 750ms var(--theme-settle) 140ms backwards; }
+
+.sunset-line   { stroke: #E2C184; stroke-width: 2; stroke-linecap: round; }
+.sunset-ripple { stroke: #E2A06E; stroke-width: 1.8; stroke-linecap: round; opacity: 0.75; }
+.sunset-glow   { opacity: 0; }
+
+:root[data-mood="sunset"] .sunset-glow {
+    animation:
+        glow-in 850ms var(--theme-settle) 180ms forwards,
+        breathe 3.4s ease-in-out 1000ms infinite;
+}
+:root[data-mood="sunset"] .sunset-sun { animation: sink 850ms var(--theme-settle) 140ms backwards; }
+:root[data-mood="sunset"] .sunset-ripple {
+    animation:
+        ripple-in 550ms var(--theme-settle) calc(450ms + var(--n) * 100ms) backwards,
+        shimmer 3.4s ease-in-out calc(1000ms + var(--n) * 280ms) infinite;
+}
+
+@keyframes theme-spin { to { transform: rotate(360deg); } }
+@keyframes ray-in     { from { transform: scaleY(0); opacity: 0; } }
+@keyframes core-in    { from { transform: scale(0.6); } }
+@keyframes moon-in    { from { transform: rotate(-35deg) scale(0.7); } }
+@keyframes star-in    { from { opacity: 0; transform: scale(0) rotate(-45deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes twinkle    { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+@keyframes glow-in    { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes breathe    { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.12); } }
+@keyframes sink       { from { transform: translateY(-9px); } }
+@keyframes ripple-in  { from { transform: scaleX(0); opacity: 0; } }
+@keyframes shimmer    { 0%, 100% { opacity: 0.75; } 50% { opacity: 0.35; } }
+
+@media (max-width: 480px) {
+    .theme-toggle {
+        --w: 78px;
+        --h: 26px;
+        --pad: 2.5px;
+    }
+
+    .theme-toggle__stop svg {
+        width: 10px;
+        height: 10px;
+    }
+
+    .theme-glyph {
+        width: 14px;
+        height: 14px;
+    }
+}

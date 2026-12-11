@@ -53,7 +53,7 @@
 .hyper-card {
     width: clamp(270px, 28vw, 520px);
     min-height: clamp(340px, 46vh, 560px);
-    background: rgba(10, 10, 14, 0.9);
+    background: var(--surface-card, rgba(10, 10, 14, 0.9));
     border: 1px solid var(--ui-border);
     position: relative;
     padding: clamp(1.1rem, 2vw, 2.2rem);
@@ -193,13 +193,13 @@
     margin: 0.25rem 0 0.45rem;
     text-transform: uppercase;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-primary);
     letter-spacing: -0.01em;
 }
 
 .hyper-card-desc {
     font-size: 0.82rem;
-    color: #b0b0b8;
+    color: var(--text-body, #b0b0b8);
     line-height: 1.5;
     margin-bottom: 0.7rem;
     display: -webkit-box;
@@ -392,7 +392,7 @@
 }
 
 .dossier-card {
-    background: rgba(10, 10, 14, 0.82);
+    background: var(--surface-card, rgba(10, 10, 14, 0.82));
     border: 1px solid var(--ui-border);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -413,7 +413,7 @@
 .dossier-text {
     font-size: 0.8rem;
     line-height: 1.5;
-    color: #c8c8d2;
+    color: var(--text-body, #c8c8d2);
 }
 
 .dossier-text strong {
@@ -450,7 +450,7 @@
     font-size: 0.62rem;
     letter-spacing: 1px;
     padding: 0.24rem 0.5rem;
-    background: #07070a;
+    background: var(--surface-tag, #07070a);
     border: 1px solid var(--ui-border);
 }
 
@@ -617,7 +617,7 @@
     right: 0;
     min-height: var(--dock-height);
     padding: 0.45rem clamp(1rem, 3vw, 3.5rem);
-    background: rgba(8, 8, 12, 0.92);
+    background: var(--bg-panel, rgba(8, 8, 12, 0.92));
     border-top: 1px solid var(--ui-border);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);

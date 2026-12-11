@@ -320,7 +320,7 @@
 .project-summary {
     font-size: 0.92rem;
     line-height: 1.65;
-    color: #c4c4cc;
+    color: var(--text-body, #c4c4cc);
     margin-bottom: 1.15rem;
 }
 
@@ -330,8 +330,8 @@
     gap: 0.55rem;
     margin-bottom: 1.25rem;
     padding: 0.85rem;
-    background: rgba(5, 5, 8, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-tag, rgba(5, 5, 8, 0.7));
+    border: 1px solid var(--ui-border);
     border-left: 2px solid var(--accent-secondary);
     flex-grow: 1;
 }
@@ -339,7 +339,7 @@
 .node-highlight-row {
     font-size: 0.78rem;
     line-height: 1.45;
-    color: #b4b4be;
+    color: var(--text-body, #b4b4be);
 }
 
 .node-highlight-key {
@@ -364,7 +364,7 @@
     font-size: 0.68rem;
     letter-spacing: 1px;
     padding: 0.3rem 0.6rem;
-    background: #08080a;
+    background: var(--surface-tag, #08080a);
     border: 1px solid var(--ui-border);
     color: var(--accent);
 }
@@ -424,7 +424,7 @@
 }
 
 .log-desc {
-    color: #c4c4cc;
+    color: var(--text-body, #c4c4cc);
     font-size: 0.9rem;
     line-height: 1.75;
     margin-bottom: 0.35rem;
